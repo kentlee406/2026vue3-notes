@@ -3,6 +3,7 @@
 # 01-JavaScript 必備基礎與程式設計觀念
 
 > 學 Vue 之前，必須先搞懂兩件事：
+>
 > 1. JavaScript 的「值」與「參考」（Vue 的 `ref`、`reactive` 都建立在這個觀念上）
 > 2. 程式為什麼要把「資料、畫面、事件」分開思考（Vue 就是幫我們把這件事做好的框架）
 
@@ -10,10 +11,10 @@
 
 ### 1. JS 資料型別分為二大類：基本型別與物件型別
 
-| 類別 | 包含的型別 | 範例 |
-| --- | --- | --- |
-| 基本型別 (Primitive) | `string`、`number`、`boolean`、`undefined`、`null`、`bigint`、`symbol` | `"Kent"`、`10`、`true` |
-| 物件型別 (Object) | 除了上面七種以外的都是，例如：物件 `{}`、陣列 `[]`、函式 `function`、日期 `Date` | `{ name: "Kent" }`、`[1, 2, 3]` |
+| 類別                 | 包含的型別                                                                       | 範例                            |
+| -------------------- | -------------------------------------------------------------------------------- | ------------------------------- |
+| 基本型別 (Primitive) | `string`、`number`、`boolean`、`undefined`、`null`、`bigint`、`symbol`           | `"Kent"`、`10`、`true`          |
+| 物件型別 (Object)    | 除了上面七種以外的都是，例如：物件 `{}`、陣列 `[]`、函式 `function`、日期 `Date` | `{ name: "Kent" }`、`[1, 2, 3]` |
 
 **最重要的差異：**
 
@@ -21,6 +22,7 @@
 - **物件型別**：變數裡面放的是「**記憶體位置（參考 / reference）**」，真正的資料放在另一個地方（堆積 heap）。
 
 > 💡 比喻：
+>
 > - 基本型別像「把一張紙條**影印**一份給你」，你塗改你那份，我的不受影響。
 > - 物件型別像「把**房子的地址**給你」，你到那個地址把牆壁漆成紅色，我回家也會看到紅牆，因為我們指向同一間房子。
 
@@ -106,8 +108,8 @@ function getUserName1(userObj) {
 }
 
 getUserName1(eUser);
-console.log(eUser);        // { name: "Linda" }
-console.log(fUser);        // { name: "Linda" }
+console.log(eUser); // { name: "Linda" }
+console.log(fUser); // { name: "Linda" }
 console.log(eUser === fUser); // true
 ```
 
@@ -162,11 +164,11 @@ userObj ─────▶ 位址#002 { name: "Linda" }   ← 新物件，函式
 
 #### 差異整理
 
-| | 修改內容 `userObj.name = ...` | 重新賦值 `userObj = {...}` |
-| --- | --- | --- |
-| 做了什麼 | 順著位址，改**同一個物件**的內容 | 讓 `userObj` 改指向**另一個新物件** |
-| 原本的物件 | 被改變 | **不變** |
-| 外面的 `eUser` | 會看到變化 | 看不到變化 |
+|                | 修改內容 `userObj.name = ...`    | 重新賦值 `userObj = {...}`          |
+| -------------- | -------------------------------- | ----------------------------------- |
+| 做了什麼       | 順著位址，改**同一個物件**的內容 | 讓 `userObj` 改指向**另一個新物件** |
+| 原本的物件     | 被改變                           | **不變**                            |
+| 外面的 `eUser` | 會看到變化                       | 看不到變化                          |
 
 > 💡 口訣：**「改內容」會影響大家；「換位址」只影響自己。**
 
@@ -186,11 +188,11 @@ userObj ─────▶ 位址#002 { name: "Linda" }   ← 新物件，函式
 
 一個前端畫面通常有三種「責任」：
 
-| 關注點 | 負責什麼 | 計數器範例 |
-| --- | --- | --- |
-| **資料 (State)** | 現在的狀態是什麼 | `count` 目前的數字 |
-| **畫面 (View)** | 資料長什麼樣子 | `<div>` 顯示數字、`<button>` |
-| **事件處理 (Action)** | 使用者做了什麼，資料要怎麼變 | 按下按鈕後 `count + 1` |
+| 關注點                | 負責什麼                     | 計數器範例                   |
+| --------------------- | ---------------------------- | ---------------------------- |
+| **資料 (State)**      | 現在的狀態是什麼             | `count` 目前的數字           |
+| **畫面 (View)**       | 資料長什麼樣子               | `<div>` 顯示數字、`<button>` |
+| **事件處理 (Action)** | 使用者做了什麼，資料要怎麼變 | 按下按鈕後 `count + 1`       |
 
 分開思考的好處：
 
@@ -267,29 +269,29 @@ userObj ─────▶ 位址#002 { name: "Linda" }   ← 新物件，函式
 
 程式碼逐段說明：
 
-| 程式碼 | 說明 |
-| --- | --- |
-| `<script src="...vue.global.prod.js">` | 從 CDN 載入 Vue，載入後會產生全域物件 `Vue` |
-| `const { createApp, ref } = Vue;` | 從 `Vue` 取出要用的功能：`createApp` 建立應用程式、`ref` 建立響應式資料 |
-| `ref(0)` | 建立一個「響應式」的數字，初始值 0；資料改變時，畫面會自動更新 |
-| `setup()` | 放資料與函式的地方，最後 `return` 的東西，模板才能使用 |
-| `.mount("#app")` | 告訴 Vue：「請管理 `#app` 這個區塊」 |
-| `{{ count }}` | 模板語法，把 `count` 的值顯示出來 |
-| `@click="add"` | 綁定點擊事件，等於原生的 `addEventListener("click", add)` |
+| 程式碼                                 | 說明                                                                    |
+| -------------------------------------- | ----------------------------------------------------------------------- |
+| `<script src="...vue.global.prod.js">` | 從 CDN 載入 Vue，載入後會產生全域物件 `Vue`                             |
+| `const { createApp, ref } = Vue;`      | 從 `Vue` 取出要用的功能：`createApp` 建立應用程式、`ref` 建立響應式資料 |
+| `ref(0)`                               | 建立一個「響應式」的數字，初始值 0；資料改變時，畫面會自動更新          |
+| `setup()`                              | 放資料與函式的地方，最後 `return` 的東西，模板才能使用                  |
+| `.mount("#app")`                       | 告訴 Vue：「請管理 `#app` 這個區塊」                                    |
+| `{{ count }}`                          | 模板語法，把 `count` 的值顯示出來                                       |
+| `@click="add"`                         | 綁定點擊事件，等於原生的 `addEventListener("click", add)`               |
 
 > 📝 注意：`ref` 的值在 `<script>` 中要用 `.value` 讀寫（`count.value++`），在模板中則直接寫 `count`，Vue 會自動處理。
 
 #### 二者差異
 
-| 比較項目 | 原生 JavaScript | Vue |
-| --- | --- | --- |
-| 寫法風格 | **命令式**：一步一步告訴瀏覽器「怎麼做」 | **宣告式**：只描述「畫面應該長什麼樣」 |
-| 取得畫面元素 | 要自己 `getElementById` 找元素 | 不需要，用 `{{ count }}` 直接綁定 |
-| 綁定事件 | `addEventListener("click", ...)` | `@click="add"` |
-| 更新畫面 | 資料改了之後，要**手動**呼叫 `render()` | 資料改了，**自動**更新畫面（響應式） |
-| 資料與畫面的關係 | 兩者分開，要靠程式碼手動同步 | 兩者自動連動 |
-| 忘記更新時 | 資料變了但畫面沒變（常見 bug） | 不會發生這種問題 |
-| 程式變複雜時 | 需要管理的 `render()` 與 DOM 操作愈來愈多 | 仍只需專注在資料上 |
+| 比較項目         | 原生 JavaScript                           | Vue                                    |
+| ---------------- | ----------------------------------------- | -------------------------------------- |
+| 寫法風格         | **命令式**：一步一步告訴瀏覽器「怎麼做」  | **宣告式**：只描述「畫面應該長什麼樣」 |
+| 取得畫面元素     | 要自己 `getElementById` 找元素            | 不需要，用 `{{ count }}` 直接綁定      |
+| 綁定事件         | `addEventListener("click", ...)`          | `@click="add"`                         |
+| 更新畫面         | 資料改了之後，要**手動**呼叫 `render()`   | 資料改了，**自動**更新畫面（響應式）   |
+| 資料與畫面的關係 | 兩者分開，要靠程式碼手動同步              | 兩者自動連動                           |
+| 忘記更新時       | 資料變了但畫面沒變（常見 bug）            | 不會發生這種問題                       |
+| 程式變複雜時     | 需要管理的 `render()` 與 DOM 操作愈來愈多 | 仍只需專注在資料上                     |
 
 #### 重點觀察
 
@@ -513,9 +515,9 @@ sameRef.name = "Cindy";
 shallow.skills.push("CSS");
 deep.skills.push("Vue");
 
-console.log(original.name);   // "Cindy"
+console.log(original.name); // "Cindy"
 console.log(original.skills); // ["JavaScript", "HTML", "CSS"]
-console.log(deep.skills);     // ["JavaScript", "HTML", "Vue"]
+console.log(deep.skills); // ["JavaScript", "HTML", "Vue"]
 console.log(original === sameRef); // true
 ```
 
@@ -530,17 +532,17 @@ const original = {
   skills: ["JavaScript", "HTML"],
 };
 
-const sameRef = original;                 // (1) 複製的是位址
-const shallow = { ...original };          // (2) 淺層複製
-const deep = structuredClone(original);   // (3) 深層複製
+const sameRef = original; // (1) 複製的是位址
+const shallow = { ...original }; // (2) 淺層複製
+const deep = structuredClone(original); // (3) 深層複製
 
-sameRef.name = "Cindy";        // 改到 original 本身
-shallow.skills.push("CSS");    // skills 陣列與 original 共用
-deep.skills.push("Vue");       // deep 擁有獨立的 skills 陣列
+sameRef.name = "Cindy"; // 改到 original 本身
+shallow.skills.push("CSS"); // skills 陣列與 original 共用
+deep.skills.push("Vue"); // deep 擁有獨立的 skills 陣列
 
-console.log(original.name);        // "Cindy"
-console.log(original.skills);      // ["JavaScript", "HTML", "CSS"]
-console.log(deep.skills);          // ["JavaScript", "HTML", "Vue"]
+console.log(original.name); // "Cindy"
+console.log(original.skills); // ["JavaScript", "HTML", "CSS"]
+console.log(deep.skills); // ["JavaScript", "HTML", "Vue"]
 console.log(original === sameRef); // true
 ```
 
