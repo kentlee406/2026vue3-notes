@@ -5,6 +5,7 @@
 > 建議做法：先用第一部分快速複習，再照第二部分的題目自己做一次，卡住時才展開第三部分的參考解答。
 
 - [第一部分：第 1~8 單元重點整理](#第一部分第-18-單元重點整理)
+  - [50題單選題測驗](#50題單選題測驗)
 - [第二部分：實作題（電商網站）](#第二部分實作題電商網站)
 - [第三部分：參考解答](#第三部分參考解答)
 
@@ -14,87 +15,1114 @@
 
 ### 01 [JavaScript 必備基礎與程式設計觀念](<01-JavaScript 必備基礎與程式設計觀念/01-JavaScript 必備基礎與程式設計觀念.md>)
 
-| 重點 | 一句話記憶 |
-| --- | --- |
-| 基本型別 vs 物件型別 | 基本型別複製「值」，物件型別複製「參考（位址）」 |
-| 淺層 / 深層複製 | `{ ...obj }` 只複製第一層；`structuredClone(obj)` 完全獨立 |
-| 修改 vs 重新賦值 | 改內容會影響所有持有同一參考的變數；重新賦值只影響自己 |
-| `const` | 鎖住的是參考，不是物件內容 |
-| 關注點分離 | 資料、畫面、事件分開思考 |
-| 命令式 vs 宣告式 | 原生 JS 手動更新畫面；Vue 只改資料，`畫面 = f(資料)` |
+| 重點                 | 一句話記憶                                                 |
+| -------------------- | ---------------------------------------------------------- |
+| 基本型別 vs 物件型別 | 基本型別複製「值」，物件型別複製「參考（位址）」           |
+| 淺層 / 深層複製      | `{ ...obj }` 只複製第一層；`structuredClone(obj)` 完全獨立 |
+| 修改 vs 重新賦值     | 改內容會影響所有持有同一參考的變數；重新賦值只影響自己     |
+| `const`              | 鎖住的是參考，不是物件內容                                 |
+| 關注點分離           | 資料、畫面、事件分開思考                                   |
+| 命令式 vs 宣告式     | 原生 JS 手動更新畫面；Vue 只改資料，`畫面 = f(資料)`       |
 
 ### 02 [JavaScript 非同步處理與模組化](<02-JavaScript 非同步處理與模組化/02-JavaScript 非同步處理與模組化.md>)
 
-| 重點 | 一句話記憶 |
-| --- | --- |
-| Event Loop | 同步程式做完，才輪到佇列中的回呼 |
-| Promise | Pending → Fulfilled（`resolve`）或 Rejected（`reject`），狀態不可逆 |
-| `.then` / `.catch` / `.finally` | 成功 / 失敗 / 一定執行 |
-| `async` / `await` | Promise 的語法糖，用 `try...catch` 處理錯誤 |
-| Axios | 回傳 Promise，資料在 `response.data` |
-| ES Module | 具名匯出要 `{}`；預設匯出只能一個；`import * as ns` 是命名空間匯入 |
+| 重點                            | 一句話記憶                                                          |
+| ------------------------------- | ------------------------------------------------------------------- |
+| Event Loop                      | 同步程式做完，才輪到佇列中的回呼                                    |
+| Promise                         | Pending → Fulfilled（`resolve`）或 Rejected（`reject`），狀態不可逆 |
+| `.then` / `.catch` / `.finally` | 成功 / 失敗 / 一定執行                                              |
+| `async` / `await`               | Promise 的語法糖，用 `try...catch` 處理錯誤                         |
+| Axios                           | 回傳 Promise，資料在 `response.data`                                |
+| ES Module                       | 具名匯出要 `{}`；預設匯出只能一個；`import * as ns` 是命名空間匯入  |
 
 ### 03 [Vue.js 核心架構與資料綁定](<03-Vue.js 核心架構與資料綁定/03-Vue.js 核心架構與資料綁定.md>)
 
-| 重點 | 一句話記憶 |
-| --- | --- |
-| MVVM | Model（資料）⇄ ViewModel（橋樑）⇄ View（畫面） |
-| 元件三部分 | 資料、功能、生命週期 |
-| `{{ }}` / `v-model` | 單向顯示 / 雙向綁定 |
-| 單筆 / 多筆資料 | 單一值用 `ref`，清單用 `ref([])` + `v-for` + `:key` |
+| 重點                | 一句話記憶                                          |
+| ------------------- | --------------------------------------------------- |
+| MVVM                | Model（資料）⇄ ViewModel（橋樑）⇄ View（畫面）      |
+| 元件三部分          | 資料、功能、生命週期                                |
+| `{{ }}` / `v-model` | 單向顯示 / 雙向綁定                                 |
+| 單筆 / 多筆資料     | 單一值用 `ref`，清單用 `ref([])` + `v-for` + `:key` |
 
 ### 04 [Vue.js 模板指令與互動應用](<04-Vue.js 模板指令與互動應用/04-Vue.js 模板指令與互動應用.md>)
 
-| 重點 | 一句話記憶 |
-| --- | --- |
-| `v-html` | 會解析 HTML，只能用在可信任內容（XSS 風險） |
-| `v-bind`（`:`） | 綁定屬性；`class`、`style` 可傳物件或陣列 |
-| `v-for` | 陣列 `(item, index)`、物件 `(value, key, index)`、數字從 1 開始 |
-| `v-if` / `v-show` | 移除 DOM / 只切換 `display` |
-| `v-model` 修飾符 | `.lazy`、`.number`、`.trim` |
-| 事件修飾符 | `.prevent`、`.stop`、`.self`、`.capture`、`.once`、`.passive` |
-| 按鍵與滑鼠修飾符 | `.enter`、`.esc`、`.ctrl`、`.exact`、`.left`、`.right`、`.middle`；`.tab`、`.space`、`.delete`、方向鍵 |
+| 重點              | 一句話記憶                                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| `v-html`          | 會解析 HTML，只能用在可信任內容（XSS 風險）                                                            |
+| `v-bind`（`:`）   | 綁定屬性；`class`、`style` 可傳物件或陣列                                                              |
+| `v-for`           | 陣列 `(item, index)`、物件 `(value, key, index)`、數字從 1 開始                                        |
+| `v-if` / `v-show` | 移除 DOM / 只切換 `display`                                                                            |
+| `v-model` 修飾符  | `.lazy`、`.number`、`.trim`                                                                            |
+| 事件修飾符        | `.prevent`、`.stop`、`.self`、`.capture`、`.once`、`.passive`                                          |
+| 按鍵與滑鼠修飾符  | `.enter`、`.esc`、`.ctrl`、`.exact`、`.left`、`.right`、`.middle`；`.tab`、`.space`、`.delete`、方向鍵 |
 
 ### 05 [API 串接與 Vite 專案 GitHub Pages 部署](<05-API 串接與 Vite 專案 GitHub Pages 部署/05-API 串接與 Vite 專案 GitHub Pages 部署.md>)
 
-| 重點 | 一句話記憶 |
-| --- | --- |
-| API | 前端發 Request，後端回 Response（常見格式 JSON） |
-| 環境變數 | `.env` 通用；`.env.development`、`.env.production` 依環境載入；`VITE_` 開頭 |
-| CI/CD | CI/CD 是觀念 → GitHub Actions 是工具 → Workflow 是流程設定 |
-| 部署 | `base` 設為 `/Repo名稱/`；GitHub Actions 或 `gh-pages` 套件 |
-| `npm run lint` | 用 ESLint 檢查語法錯誤與不合規範的寫法 |
+| 重點           | 一句話記憶                                                                  |
+| -------------- | --------------------------------------------------------------------------- |
+| API            | 前端發 Request，後端回 Response（常見格式 JSON）                            |
+| 環境變數       | `.env` 通用；`.env.development`、`.env.production` 依環境載入；`VITE_` 開頭 |
+| CI/CD          | CI/CD 是觀念 → GitHub Actions 是工具 → Workflow 是流程設定                  |
+| 部署           | `base` 設為 `/Repo名稱/`；GitHub Actions 或 `gh-pages` 套件                 |
+| `npm run lint` | 用 ESLint 檢查語法錯誤與不合規範的寫法                                      |
 
 ### 06 [Composition API 基礎](<06-Composition API 基礎/06-Composition API 基礎.md>)
 
-| 重點 | 一句話記憶 |
-| --- | --- |
-| `<script setup>` | 頂層宣告自動給模板使用，不用 `return` |
-| 需不需要響應式 | 改變後畫面要更新才用 `ref` / `reactive` |
-| `ref` | 任何型別，JS 要 `.value`，可整包替換 |
-| `reactive` | 只限物件，不可整包替換，解構要用 `toRefs` |
-| Method | 就是一般函式，不需要 `this` |
+| 重點             | 一句話記憶                                |
+| ---------------- | ----------------------------------------- |
+| `<script setup>` | 頂層宣告自動給模板使用，不用 `return`     |
+| 需不需要響應式   | 改變後畫面要更新才用 `ref` / `reactive`   |
+| `ref`            | 任何型別，JS 要 `.value`，可整包替換      |
+| `reactive`       | 只限物件，不可整包替換，解構要用 `toRefs` |
+| Method           | 就是一般函式，不需要 `this`               |
 
 ### 07 [Composition API 進階](<07-Composition API 進階/07-Composition API 進階.md>)
 
-| 重點 | 一句話記憶 |
-| --- | --- |
-| `computed` | 要「值」用它；有快取；可寫 `get` / `set` |
-| `watch` | 要「動作」用它；可取新舊值；`immediate`、`deep`、多來源 |
-| `watchEffect` | 自動追蹤依賴，載入時立即執行 |
-| 清除副作用 | `onCleanup` 清除上一次工作；`watch` 回傳停止函式 |
-| `flush: "post"` | 讓監聽的回呼在 DOM 更新後才執行 |
-| 生命週期 | `onMounted` 呼叫 API；`onUnmounted` 清除計時器與事件 |
-| `<KeepAlive>` | 快取元件；搭配 `onActivated`、`onDeactivated`、`include`、`exclude`、`max` |
+| 重點            | 一句話記憶                                                                 |
+| --------------- | -------------------------------------------------------------------------- |
+| `computed`      | 要「值」用它；有快取；可寫 `get` / `set`                                   |
+| `watch`         | 要「動作」用它；可取新舊值；`immediate`、`deep`、多來源                    |
+| `watchEffect`   | 自動追蹤依賴，載入時立即執行                                               |
+| 清除副作用      | `onCleanup` 清除上一次工作；`watch` 回傳停止函式                           |
+| `flush: "post"` | 讓監聽的回呼在 DOM 更新後才執行                                            |
+| 生命週期        | `onMounted` 呼叫 API；`onUnmounted` 清除計時器與事件                       |
+| `<KeepAlive>`   | 快取元件；搭配 `onActivated`、`onDeactivated`、`include`、`exclude`、`max` |
 
 ### 08 [Vite 開發環境與套件整合](<08-Vite 開發環境與套件整合/08-Vite 開發環境與套件整合.md>)
 
-| 重點 | 一句話記憶 |
-| --- | --- |
-| Vite | 開發時快（即時轉換、HMR），上線時打包壓縮到 `dist/` |
-| 專案結構 | `public/` 原封不動複製；`src/assets/` 會被處理 |
-| Axios 整合 | `axios.create({ baseURL })` 集中放在 `src/api/` |
+| 重點             | 一句話記憶                                                                |
+| ---------------- | ------------------------------------------------------------------------- |
+| Vite             | 開發時快（即時轉換、HMR），上線時打包壓縮到 `dist/`                       |
+| 專案結構         | `public/` 原封不動複製；`src/assets/` 會被處理                            |
+| Axios 整合       | `axios.create({ baseURL })` 集中放在 `src/api/`                           |
 | `vite.config.ts` | `plugins`、`base`、`resolve.alias`、`server`、`build`、`proxy`、`loadEnv` |
+
+### 50題單選題測驗
+
+> 建議做法：每題先自己作答，再展開「答案與詳解」。每題 2 分，滿分 100 分。
+
+| 單元                            | 題號    | 題數 |
+| ------------------------------- | ------- | ---- |
+| 01 JavaScript 必備基礎          | Q1～Q5  | 5    |
+| 02 非同步處理與模組化           | Q6～Q12 | 7    |
+| 03 Vue.js 核心架構與資料綁定    | Q13～Q17 | 5   |
+| 04 模板指令與互動應用           | Q18～Q26 | 9   |
+| 05 API 串接與 GitHub Pages 部署 | Q27～Q31 | 5   |
+| 06 Composition API 基礎         | Q32～Q37 | 6   |
+| 07 Composition API 進階         | Q38～Q45 | 8   |
+| 08 Vite 開發環境與套件整合      | Q46～Q50 | 5   |
+
+#### 單元 01：JavaScript 必備基礎與程式設計觀念
+
+##### Q1. 執行下列程式後，輸出為何？
+
+```js
+const a = [1, 2];
+const b = a;
+b.push(3);
+console.log(a.length, a === b);
+```
+
+- (A) `2 false`
+- (B) `3 true`
+- (C) `2 true`
+- (D) `3 false`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+陣列是物件型別，`const b = a` 複製的是「參考（位址）」，兩個變數指向同一個陣列。`push` 修改了陣列內容，所以 `a.length` 也變成 3；`===` 比較的是位址，結果為 `true`。
+
+</details>
+
+##### Q2. 下列哪一行程式**會**報錯？
+
+```js
+const user = { name: "Kent", tags: [] };
+```
+
+- (A) `user.name = "Amy";`
+- (B) `user.tags.push("vue");`
+- (C) `user.age = 18;`
+- (D) `user = { name: "Amy" };`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+`const` 鎖住的是變數裡的參考，不能重新賦值，因此 (D) 會拋出 `TypeError`。(A)(B)(C) 都是修改**同一個物件的內容**（改屬性、改巢狀陣列、新增屬性），`const` 不會阻止。
+
+</details>
+
+##### Q3. 執行下列程式後，輸出為何？
+
+```js
+const origin = { price: 100, info: { stock: 5 } };
+const copy = { ...origin };
+copy.price = 200;
+copy.info.stock = 0;
+console.log(origin.price, origin.info.stock);
+```
+
+- (A) `100 0`
+- (B) `200 0`
+- (C) `100 5`
+- (D) `200 5`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+展開運算子是**淺層複製**。第一層的 `price` 是基本型別，複製出獨立的值，所以原物件仍是 `100`；`info` 是物件，複製的只是參考，兩邊共用，所以 `origin.info.stock` 被改成 `0`。若要完全獨立，應使用 `structuredClone(origin)`。
+
+</details>
+
+##### Q4. 執行下列程式後，輸出為何？
+
+```js
+function update(list) {
+  list.push("B");
+  list = ["C"];
+  list.push("D");
+}
+
+const items = ["A"];
+update(items);
+console.log(items);
+```
+
+- (A) `["A"]`
+- (B) `["C", "D"]`
+- (C) `["A", "B"]`
+- (D) `["A", "B", "D"]`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+1. `list.push("B")`：`list` 與 `items` 指向同一個陣列，**修改內容**，外面看得到。
+2. `list = ["C"]`：**重新賦值**，只有函式內的 `list` 改指向新陣列。
+3. `list.push("D")`：改的是新陣列，與 `items` 無關。
+
+口訣：「改內容」會影響大家；「換位址」只影響自己。
+
+</details>
+
+##### Q5. 關於命令式與宣告式寫法，下列敘述何者正確？
+
+- (A) 原生 JavaScript 操作 DOM 屬於宣告式，Vue 屬於命令式
+- (B) Vue 是宣告式：開發者描述畫面和資料的關係，資料改變後畫面自動更新
+- (C) Vue 中資料改變後，必須自行呼叫 `render()` 才會更新畫面
+- (D) 宣告式寫法代表資料、畫面、事件都要混寫在一起
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+Vue 的核心概念是 `畫面 = f(資料)`，開發者專注在資料與事件，DOM 的同步由框架處理。原生 JavaScript 要一步步指示「找元素、改內容」，是**命令式**，所以 (A) 相反；(C) 是原生寫法的做法；(D) 違反關注點分離。
+
+</details>
+
+#### 單元 02：JavaScript 非同步處理與模組化
+
+##### Q6. 下列程式的輸出順序為何？
+
+```js
+console.log("1");
+setTimeout(() => console.log("2"), 0);
+Promise.resolve().then(() => console.log("3"));
+console.log("4");
+```
+
+- (A) `1 2 3 4`
+- (B) `1 4 2 3`
+- (C) `1 4 3 2`
+- (D) `1 3 4 2`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+同步程式一定最先執行，所以先印 `1`、`4`。接著才處理佇列中的回呼，其中 Promise 的 `.then` 屬於**微任務（microtask）**，會優先於 `setTimeout` 的**宏任務（macrotask）**，所以先 `3` 後 `2`。
+
+> 💡 微任務與宏任務是筆記「Queue」觀念的延伸：佇列其實有優先順序之分。
+
+</details>
+
+##### Q7. 關於 Promise 的狀態，執行下列程式後會印出什麼？
+
+```js
+new Promise((resolve, reject) => {
+  resolve("OK");
+  reject(new Error("NG"));
+})
+  .then((v) => console.log(v))
+  .catch((e) => console.log(e.message));
+```
+
+- (A) 只印出 `OK`
+- (B) 只印出 `NG`
+- (C) 先印 `OK`，再印 `NG`
+- (D) 什麼都不印
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+Promise 的狀態一旦從 Pending 變成 Fulfilled 或 Rejected 就**不可逆**。先呼叫了 `resolve`，狀態已是 Fulfilled，之後的 `reject` 會被忽略，因此只走 `.then()`。
+
+</details>
+
+##### Q8. 呼叫下列函式 `getValue()`，直接 `console.log(getValue())` 會看到什麼？
+
+```js
+async function getValue() {
+  return 10;
+}
+```
+
+- (A) 數字 `10`
+- (B) `undefined`
+- (C) 報錯，因為裡面沒有 `await`
+- (D) 一個 Promise 物件
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+`async` 函式**一定回傳 Promise**，即使 `return` 的是一般值，也會被包成已完成的 Promise。要取得 `10`，需寫 `await getValue()` 或 `getValue().then(...)`。`async` 函式裡沒有 `await` 是合法的。
+
+</details>
+
+##### Q9. 用 `async` / `await` 呼叫 API 時，要在「不論成功或失敗」都關閉載入中狀態，應寫在哪裡？
+
+- (A) `try` 區塊的最後一行
+- (B) `finally` 區塊
+- (C) `catch` 區塊
+- (D) `await` 的前一行
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+`finally` 不論成功或失敗都會執行，對應 Promise 的 `.finally()`。寫在 `try` 最後（A），請求失敗時會跳到 `catch` 而略過；寫在 `catch`（C）只有失敗時執行；寫在 `await` 之前（D）則請求還沒完成就關閉了。
+
+</details>
+
+##### Q10. 使用 Axios 發送 GET 請求成功後，伺服器回傳的資料主要放在哪裡？
+
+```js
+const response = await axios.get(url);
+```
+
+- (A) `response.data`
+- (B) `response.body`
+- (C) `response.json()`
+- (D) `response.result`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+Axios 回傳的是回應物件，伺服器資料放在 `response.data`（例如課程 API 的商品清單在 `response.data.products`）。`response.json()` 是原生 `fetch` 的用法，Axios 會自動解析 JSON，不需要呼叫。
+
+</details>
+
+##### Q11. 已知 `tool.js` 內容如下，哪一個匯入寫法**正確**？
+
+```js
+export const TAX = 0.05;
+export default function format(price) {
+  return `NT$ ${price}`;
+}
+```
+
+- (A) `import { format, TAX } from "./tool.js";`
+- (B) `import format, TAX from "./tool.js";`
+- (C) `import money, { TAX } from "./tool.js";`
+- (D) `import { default, TAX } from "./tool.js";`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+`format` 是**預設匯出**：不用 `{}`，名稱可自訂（所以取名 `money` 也可以）。`TAX` 是**具名匯出**：要用 `{}` 且名稱相同。(A) 把預設匯出當具名匯入；(B) 具名匯入漏了 `{}`；(D) `default` 是保留字，必須用 `default as 名稱` 才能寫在 `{}` 裡。
+
+</details>
+
+##### Q12. 關於 `import * as utils from "./utils.js"`，下列敘述何者正確？
+
+- (A) 只會匯入該模組的預設匯出
+- (B) 匯入後直接寫 `formatPrice()` 即可呼叫
+- (C) 一個檔案中只能出現一次 `export`，才能這樣匯入
+- (D) 這是命名空間匯入，要用 `utils.formatPrice()` 的方式存取具名匯出
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+命名空間匯入會把模組的匯出包成一個物件，透過 `名稱.成員` 存取，可避免名稱衝突。(A) 錯，它主要用來取得全部具名匯出（若有預設匯出，會放在 `utils.default`）；(B) 缺少 `utils.` 前綴；(C) 沒有這種限制。
+
+</details>
+
+#### 單元 03：Vue.js 核心架構與資料綁定
+
+##### Q13. 在 MVVM 架構中，使用者在 `v-model` 輸入框打字到畫面更新的流程，何者正確？
+
+- (A) Model 直接修改 View，不需要 ViewModel
+- (B) View 的輸入經 ViewModel 更新 Model，Model 改變後再經 ViewModel 更新 View
+- (C) View 直接修改 DOM，Model 完全不變
+- (D) ViewModel 負責長期儲存資料到資料庫
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+View（畫面）與 Model（資料）不直接溝通，由 ViewModel 當橋樑自動同步：輸入 → 更新資料 → Vue 偵測變化 → 更新畫面。ViewModel 不負責資料庫儲存。
+
+</details>
+
+##### Q14. Vue 元件在本課程中可拆成哪三個部分？
+
+- (A) HTML、CSS、圖片
+- (B) 路由、狀態管理、API
+- (C) Model、Controller、Service
+- (D) 資料、功能、生命週期
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+- **資料**：畫面需要什麼（`ref`、`reactive`）
+- **功能**：使用者操作時做什麼（函式）
+- **生命週期**：元件不同階段做什麼（`onMounted` 等）
+
+</details>
+
+##### Q15. 輸入框寫成 `<input :value="dessert">`（沒有其他事件處理），使用者打字後會如何？
+
+- (A) 輸入框文字改變，但 `dessert` 的值不會跟著更新
+- (B) `dessert` 會即時更新
+- (C) 輸入框完全無法打字
+- (D) Vue 會自動把 `:value` 轉成 `v-model`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+`:value` 是**單向**綁定（資料 → 畫面）。使用者輸入不會回寫到資料，需要雙向綁定時應使用 `v-model="dessert"`。
+
+</details>
+
+##### Q16. 使用 CDN 版 Vue，畫面直接顯示出 `{{ count }}` 這串原文，最可能的原因是？
+
+- (A) `count` 的值是 `0`
+- (B) 忘了在 `<script>` 中寫 `.value`
+- (C) Vue 沒有成功載入，或 `mount()` 指定的元素找不到
+- (D) 沒有加上 `:key`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+出現 `{{ }}` 原文代表 Vue 根本沒有接管這塊 HTML，應檢查 CDN 網址與 `mount("#app")` 的目標。(A) 會顯示 `0`；(B) 通常是按了按鈕沒反應；(D) 只與 `v-for` 有關。
+
+</details>
+
+##### Q17. 已知下列程式，在 `<script>` 中取得第一筆甜點名稱的正確寫法是？
+
+```js
+const desserts = ref([{ id: 1, name: "布丁" }]);
+```
+
+- (A) `desserts[0].name`
+- (B) `desserts.name`
+- (C) `desserts[0].value.name`
+- (D) `desserts.value[0].name`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+陣列包在 `ref` 裡，在 `<script>` 中要先用 `.value` 取出陣列，再用索引取得元素。陣列中的元素不需要再加 `.value`。模板中則可以直接寫 `desserts[0].name`。
+
+</details>
+
+#### 單元 04：Vue.js 模板指令與互動應用
+
+##### Q18. 下列哪一種情況**不適合**使用 `v-html`？
+
+- (A) 顯示訪客在留言板輸入的內容
+- (B) 顯示自家後台編輯、可信任的商品說明 HTML
+- (C) 顯示程式中寫死的固定 HTML 字串
+- (D) 需要把字串中的 `<b>` 解析成粗體
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+`v-html` 相當於 `innerHTML`，拿來渲染使用者輸入會有 **XSS（跨站腳本攻擊）** 風險。一般使用者輸入應使用 `{{ }}`，內容會當成純文字顯示。
+
+</details>
+
+##### Q19. 下列 `v-for` 遍歷物件時，畫面顯示什麼？
+
+```js
+const user = { name: "Kent" };
+```
+
+```html
+<p v-for="(a, b, c) in user" :key="b">{{ a }}-{{ b }}-{{ c }}</p>
+```
+
+- (A) `name-Kent-0`
+- (B) `0-name-Kent`
+- (C) `Kent-name-0`
+- (D) `name-0-Kent`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+遍歷物件的參數順序固定為 **（值, 鍵, 索引）**，與變數取什麼名字無關。所以 `a` 是值 `Kent`、`b` 是鍵 `name`、`c` 是索引 `0`。
+
+</details>
+
+##### Q20. 清單項目會新增、刪除、排序，`:key` 最適合使用什麼？
+
+- (A) `v-for` 的 `index`
+- (B) 資料中唯一且穩定的 `id`
+- (C) 整個資料物件
+- (D) `Math.random()` 產生的亂數
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+`key` 讓 Vue 辨識「每個元素是誰」。`index` 在增刪排序後會改變（A），可能造成內容錯亂；物件不能當 key（C）；亂數每次渲染都不同（D），會導致元素一直被重建。
+
+</details>
+
+##### Q21. 下列寫法把 `v-if` 與 `v-for` 用在同一元素上，較好的修正方式是什麼？
+
+```html
+<li v-for="p in products" v-if="p.stock > 0" :key="p.id">{{ p.name }}</li>
+```
+
+- (A) 沒有問題，`v-for` 會先執行
+- (B) 把 `v-if` 改成 `v-else`
+- (C) 把 `:key` 拿掉即可
+- (D) 先用 `computed` 過濾出有庫存的商品，再對結果使用 `v-for`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+Vue 3 中同一元素上 `v-if` 的優先權**高於** `v-for`，執行 `v-if` 時還拿不到變數 `p`。建議用 `computed` 先過濾，或在外層用 `<template v-for>` 包住內層的 `v-if`。
+
+</details>
+
+##### Q22. 三個核取方塊都綁定 `v-model="fruits"` 並各自設定 `value`，`fruits` 應如何宣告？
+
+- (A) `const fruits = ref([]);`
+- (B) `const fruits = ref("");`
+- (C) `const fruits = ref(false);`
+- (D) `const fruits = ref(0);`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+多個核取方塊要用**陣列**，存放被勾選的 `value`。宣告成布林或字串時，只會得到 `true` / `false`。**單一**核取方塊（如「同意條款」）才使用布林值。
+
+</details>
+
+##### Q23. 希望使用者離開輸入框（或按 Enter）時才同步資料，並自動去除前後空白，應寫成？
+
+- (A) `v-model.once.trim="msg"`
+- (B) `v-model.number.trim="msg"`
+- (C) `v-model.lazy.trim="msg"`
+- (D) `v-model.passive.trim="msg"`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+`.lazy` 將同步時機改為 `change` 事件；`.trim` 去除前後空白。`v-model` 內建修飾符為 `.lazy`、`.number`、`.trim`；`.once`、`.passive` 是**事件**修飾符。
+
+</details>
+
+##### Q24. 彈窗要做到「點背景遮罩才關閉，點彈窗內容不關閉」，遮罩元素最適合使用？
+
+```html
+<div class="mask" ___="show = false">
+  <div class="modal">彈窗內容</div>
+</div>
+```
+
+- (A) `@click.stop`
+- (B) `@click.self`
+- (C) `@click.once`
+- (D) `@click.capture`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+`.self` 表示只有事件目標是**元素本身**時才執行，點到內部子元素冒泡上來的事件不算。`.stop` 只阻止事件繼續往外冒泡，點內容時遮罩仍會收到；`.once` 是只觸發一次；`.capture` 是改在捕獲階段監聽。
+
+</details>
+
+##### Q25. 輸入框寫了 `@keydown.delete="remove"`，按下哪些按鍵會觸發 `remove`？
+
+- (A) 只有 Delete
+- (B) 只有 Backspace
+- (C) Delete 與 Esc
+- (D) Delete 與 Backspace
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+Vue 的 `.delete` 修飾符同時對應 **Delete 與 Backspace** 兩個按鍵。Esc 使用 `.esc`。
+
+</details>
+
+##### Q26. 關於 `@click.ctrl.exact="remove"`，下列何種操作會觸發？
+
+- (A) 只按住 Ctrl 再點擊
+- (B) 同時按住 Ctrl 與 Shift 再點擊
+- (C) 不按任何按鍵直接點擊
+- (D) 只按住 Alt 再點擊
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+`.ctrl` 要求按住 Ctrl，`.exact` 要求**不能有其他系統修飾鍵**（Alt、Shift、Meta）一起按下。若拿掉 `.exact`，(B) 也會觸發。
+
+</details>
+
+#### 單元 05：API 串接與 GitHub Pages 部署
+
+##### Q27. 關於 API 的請求與回應流程，下列敘述何者正確？
+
+- (A) 前端直接連到資料庫查詢資料
+- (B) 後端發出 Request，前端回傳 Response
+- (C) 前端發出 Request，後端處理（可能查詢資料庫）後回傳 Response，常見格式為 JSON
+- (D) API 就是儲存商品資料的資料庫
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+API 是前後端交換資料的**介面**，不是資料庫。前端不會直接操作資料庫，而是透過後端提供的 API。
+
+</details>
+
+##### Q28. 專案有下列檔案，執行 `npm run build` 後，程式讀到的 `import.meta.env.VITE_API_URL` 為何？
+
+```bash
+# .env.development
+VITE_API_URL=https://dev.example.com
+
+# .env.production
+VITE_API_URL=https://prod.example.com
+```
+
+- (A) `https://dev.example.com`
+- (B) `https://prod.example.com`
+- (C) 兩者都會載入，組成陣列
+- (D) `undefined`，因為沒有 `.env`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+`npm run build` 預設 `mode` 為 `production`，會載入 `.env` 與 `.env.production`；`npm run dev` 才載入 `.env.development`。沒有通用的 `.env` 檔也不影響。
+
+</details>
+
+##### Q29. `npm run lint` 的主要用途是什麼？
+
+- (A) 啟動開發伺服器
+- (B) 打包正式版到 `dist/`
+- (C) 預覽打包後的結果
+- (D) 用 ESLint 檢查語法錯誤與不符合規範的寫法
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+`lint` 用來做程式碼檢查（專案需安裝 ESLint 並在 `scripts` 設定）。(A) 是 `npm run dev`、(B) 是 `npm run build`、(C) 是 `npm run preview`。
+
+</details>
+
+##### Q30. `package.json` 設定如下，執行 `npm run deploy` 時的順序為何？
+
+```json
+"scripts": {
+  "build": "vite build",
+  "predeploy": "npm run build",
+  "deploy": "gh-pages -d dist"
+}
+```
+
+- (A) 先自動執行 `predeploy`（打包），再執行 `deploy`（推送 `dist`）
+- (B) 先執行 `deploy`，再執行 `predeploy`
+- (C) 只執行 `deploy`，`predeploy` 需手動執行
+- (D) 兩個同時執行
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+npm 會在執行某個 script 前，自動執行同名加上 `pre` 前綴的 script。若 `predeploy` 失敗（例如打包錯誤），`deploy` 就不會執行。
+
+</details>
+
+##### Q31. 關於 CI/CD、GitHub Actions 與 Workflow，下列對應何者正確？
+
+- (A) CI/CD 是工具、GitHub Actions 是觀念、Workflow 是網站
+- (B) CI/CD 是 YAML 檔、GitHub Actions 是分支、Workflow 是套件
+- (C) CI/CD 是觀念、GitHub Actions 是工具、Workflow 是以 YAML 描述的流程設定
+- (D) 三者是同一個東西的不同名稱
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+CI（持續整合）與 CD（持續交付／部署）是開發**觀念**；GitHub Actions 是實現它的**工具**；Workflow 是放在 `.github/workflows/` 下的實際**流程設定**。
+
+</details>
+
+#### 單元 06：Composition API 基礎
+
+##### Q32. 下列程式中，點擊按鈕後（沒有其他響應式資料改變）畫面會如何？
+
+```vue
+<script setup>
+let count = 0;
+const add = () => count++;
+</script>
+
+<template>
+  <button @click="add">{{ count }}</button>
+</template>
+```
+
+- (A) 畫面數字加 1
+- (B) 變數有增加，但畫面仍顯示 `0`
+- (C) 報錯，`<script setup>` 不能使用 `let`
+- (D) 變數沒有增加
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+`count` 是一般變數，值確實增加了，但 Vue 不知道它改變，不會重新渲染。需要畫面跟著更新時，應改為 `const count = ref(0)` 並寫 `count.value++`。
+
+</details>
+
+##### Q33. `reactive` 的響應式功能主要依靠什麼機制？
+
+- (A) `setInterval` 定時比對資料
+- (B) 每秒重新整理整個頁面
+- (C) `localStorage` 事件
+- (D) ES6 的 `Proxy`，攔截讀取與寫入
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+`Proxy` 攔截 getter（讀取時追蹤依賴）與 setter（寫入時通知更新）。也因此 `reactive` 只能處理物件型別。
+
+</details>
+
+##### Q34. 下列哪一種操作**會**讓 `reactive` 失去與畫面的響應式連結？
+
+```js
+let state = reactive({ list: [], total: 0 });
+```
+
+- (A) `state = { list: [1], total: 1 };`
+- (B) `state.list = [1];`
+- (C) `state.total++;`
+- (D) `Object.assign(state, { list: [1], total: 1 });`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+(A) 是整個重新賦值，變數改指向一個普通物件，模板仍綁著舊的 Proxy。(B)(C)(D) 都是修改**原 Proxy 的屬性**，響應式仍然有效。需要整包替換時，改用 `ref`。
+
+</details>
+
+##### Q35. 下列程式執行後，輸出為何？
+
+```js
+const user = reactive({ name: "小明" });
+const { name } = toRefs(user);
+name.value = "小華";
+console.log(user.name);
+```
+
+- (A) `小明`
+- (B) `undefined`
+- (C) `小華`
+- (D) 報錯
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+`toRefs` 會為每個屬性建立與原物件**保持連結**的 ref，修改 `name.value` 就是修改 `user.name`。若直接寫 `const { name } = user`，取得的只是字串副本，就沒有連結了。
+
+</details>
+
+##### Q36. 下列程式的輸出為何？
+
+```js
+const score = ref(60);
+const student = reactive({ score });
+student.score += 10;
+console.log(score.value, student.score);
+```
+
+- (A) `60 70`
+- (B) `70 70`
+- (C) `70 undefined`
+- (D) 報錯，必須寫 `student.score.value`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+把 `ref` 放進 `reactive` 物件的屬性時，存取會**自動解開**，不需要 `.value`；而且兩者保持連結，修改 `student.score` 也會同步改到原本的 `score`。
+
+</details>
+
+##### Q37. 在模板中需要把 `item.id` 與原生事件物件一起傳給函式，正確寫法是？
+
+- (A) `@click="remove(item.id, this)"`
+- (B) `@click="remove(item.id, event.value)"`
+- (C) `@click="remove"`
+- (D) `@click="remove(item.id, $event)"`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+需要自訂參數又要事件物件時，使用 `$event`。(C) 只寫函式名稱時，只會自動傳入事件物件，沒辦法傳 `item.id`。Composition API 也不使用 `this`。
+
+</details>
+
+#### 單元 07：Composition API 進階
+
+##### Q38. 模板中同一個值出現三次，依賴資料沒有改變時，`computed` 與一般函式的差異為何？
+
+```html
+<p>{{ total }} {{ total }} {{ total }}</p>
+<p>{{ getTotal() }} {{ getTotal() }} {{ getTotal() }}</p>
+```
+
+- (A) `total` 因快取只需計算一次；`getTotal` 每次呼叫都執行
+- (B) 兩者都只執行一次
+- (C) 兩者都執行三次
+- (D) `total` 執行三次；`getTotal` 只執行一次
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+`computed` 有**快取**，依賴沒變就直接回傳上次結果；一般函式（method）沒有快取，模板中呼叫幾次就執行幾次。
+
+</details>
+
+##### Q39. 下列程式執行後，`firstName.value` 為何？
+
+```js
+const firstName = ref("John");
+const lastName = ref("Wang");
+const fullName = computed({
+  get: () => `${firstName.value} ${lastName.value}`,
+  set: (value) => {
+    const [first, last] = value.split(" ");
+    firstName.value = first;
+    lastName.value = last;
+  },
+});
+
+fullName.value = "Mary Chen";
+```
+
+- (A) `John`
+- (B) `Mary Chen`
+- (C) `Mary`
+- (D) `Chen`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+對可寫的 `computed` 賦值會呼叫 `set`，把 `"Mary Chen"` 拆開後更新兩個來源資料，所以 `firstName` 是 `Mary`、`lastName` 是 `Chen`。
+
+</details>
+
+##### Q40. `const count = ref(0)`，下列哪一個監聽寫法**正確**？
+
+- (A) `watch(count.value, fn)`
+- (B) `watch("count", fn)`
+- (C) `watch(count(), fn)`
+- (D) `watch(count, fn)`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+監聽 `ref` 要直接傳 ref 本身。`count.value` 只是數字，Vue 無法追蹤；`count` 不是函式，(C) 會報錯。監聽 `reactive` 的單一屬性則用 getter：`watch(() => user.age, fn)`。
+
+</details>
+
+##### Q41. `watch` 同時設定 `deep: true` 監聽 `ref` 物件，只修改內部屬性 `user.value.age++` 時，回呼中的 `newValue` 與 `oldValue` 有何特性？
+
+```js
+watch(user, (newValue, oldValue) => {}, { deep: true });
+```
+
+- (A) `oldValue` 是修改前的完整副本
+- (B) 兩者指向同一個物件，拿不到修改前的舊值
+- (C) `oldValue` 一定是 `undefined`
+- (D) 回呼不會被觸發
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+只改內部屬性時物件沒有被換掉，`newValue` 與 `oldValue` 是**同一個參考**（呼應單元 01）。需要舊值時，用 getter 監聽特定屬性：`watch(() => user.value.age, (n, o) => {})`。
+
+</details>
+
+##### Q42. 下列程式實現什麼效果？
+
+```js
+watch(keyword, (value, oldValue, onCleanup) => {
+  const timer = setTimeout(() => search(value), 300);
+  onCleanup(() => clearTimeout(timer));
+});
+```
+
+- (A) 停止輸入 0.3 秒後才搜尋（防抖）
+- (B) 每 0.3 秒自動搜尋一次
+- (C) 每打一個字就立即搜尋
+- (D) 只會搜尋第一次輸入
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+`keyword` 每次改變前，`onCleanup` 會清掉上一次的計時器，所以只有最後一次輸入後經過 300 毫秒沒有新變化，`search` 才會執行。`setTimeout` 只執行一次，不會週期性重複（B）。
+
+</details>
+
+##### Q43. 若要在監聽回呼中讀取**更新後**的 DOM（例如清單實際渲染的項目數），應加上哪個選項？
+
+- (A) `{ immediate: true }`
+- (B) `{ deep: true }`
+- (C) `{ flush: "post" }`
+- (D) `{ once: true }`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+監聽回呼預設在畫面更新**之前**執行，`flush: "post"` 會延到 DOM 更新後。`immediate` 是載入時先執行一次；`deep` 是深層監聽；`once` 是只觸發一次。
+
+</details>
+
+##### Q44. 關於生命週期，下列敘述何者正確？
+
+- (A) `onBeforeMount` 時已經可以取得模板 `ref` 的 DOM 元素
+- (B) 父子元件中，子元件的 `onMounted` 會先於父元件的 `onMounted`
+- (C) `setInterval` 會隨元件移除自動停止
+- (D) 建議在 `onUpdated` 中修改響應式資料
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+子元件先掛載完成，父元件才算完成掛載。(A) 此時 DOM 尚未建立，模板 `ref` 是 `null`；(C) 計時器必須在 `onUnmounted` 用 `clearInterval` 清除；(D) 可能造成「更新 → 修改 → 再更新」的無限迴圈。
+
+</details>
+
+##### Q45. 元件被 `<KeepAlive>` 快取後，從頁籤 A 切到 B，**再切回 A** 時，A 會觸發什麼？
+
+- (A) 只有 `onMounted`
+- (B) `onMounted` 後接著 `onActivated`
+- (C) `onUnmounted` 後接著 `onMounted`
+- (D) 只有 `onActivated`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+快取中的元件沒有被移除，切回來不會重新掛載，只觸發 `onActivated`。(B) 是**首次**顯示時的順序。因此每次顯示都要更新的資料，應寫在 `onActivated`。
+
+</details>
+
+#### 單元 08：Vite 開發環境與套件整合
+
+##### Q46. 關於 Vite 的 HMR（Hot Module Replacement），下列敘述何者正確？
+
+- (A) 它是正式環境用來壓縮程式碼的功能
+- (B) 每次存檔都重新打包整個專案到 `dist/`
+- (C) 存檔後只更新有變動的模組，不必重新整理整頁
+- (D) 它用來把網站部署到 GitHub Pages
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+HMR 是**開發階段**的即時更新功能，只替換有變動的模組，通常能保留目前畫面狀態。壓縮與輸出 `dist/` 是 `npm run build` 的工作。
+
+</details>
+
+##### Q47. 圖片放在 `public/logo.png`，且 `base` 為 `/`，在 `index.html` 或模板中應如何引用？
+
+- (A) `/logo.png`
+- (B) `/public/logo.png`
+- (C) `@/public/logo.png`
+- (D) `/src/assets/logo.png`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+`public/` 的檔案會原封不動複製到 `dist/` **根目錄**，所以用 `/檔名` 引用，路徑中不含 `public`。`@` 通常是 `src` 的別名，指不到 `public/`。
+
+</details>
+
+##### Q48. `.env` 內容如下，前端程式中 `import.meta.env` 的讀取結果何者正確？（`envPrefix` 使用預設值）
+
+```bash
+VITE_API_URL=https://example.com
+SECRET_KEY=abc123
+```
+
+- (A) 兩個都讀得到
+- (B) 兩個都讀不到
+- (C) 只讀得到 `SECRET_KEY`
+- (D) 只讀得到 `VITE_API_URL`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+只有 `VITE_` 開頭的變數會暴露給前端，避免意外洩漏。反過來說，`VITE_` 變數會被打包進前端程式，**任何人都看得到**，不能放密碼或金鑰。
+
+</details>
+
+##### Q49. 設定如下，程式中寫 `import { APIGetUsers } from "@/api/axios.js"`，`@` 代表什麼？
+
+```js
+resolve: {
+  alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+},
+```
+
+- (A) 專案根目錄
+- (B) `src/` 資料夾
+- (C) `public/` 資料夾
+- (D) `node_modules/` 資料夾
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+`resolve.alias` 把 `@` 指向 `./src`，所以實際匯入的是 `src/api/axios.js`，可避免多層 `../../../` 的相對路徑。
+
+</details>
+
+##### Q50. 關於 `server.proxy`，下列敘述何者正確？
+
+- (A) 部署到 GitHub Pages 後仍會持續代理請求
+- (B) 用來指定開發伺服器的埠號
+- (C) 只在開發階段有效，正式環境需由後端設定 CORS 或使用反向代理
+- (D) 用來設定打包輸出資料夾
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+`proxy` 由 Vite **開發伺服器**轉發請求，避開瀏覽器的跨域限制。部署後只剩靜態檔案，沒有開發伺服器。埠號是 `server.port`，輸出資料夾是 `build.outDir`。
+
+</details>
+
+#### 答案速查表
+
+<details>
+<summary>展開全部答案</summary>
+
+| 題號    | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  |
+| ------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Q1～10  | B   | D   | A   | C   | B   | C   | A   | D   | B   | A   |
+| Q11～20 | C   | D   | B   | D   | A   | C   | D   | A   | C   | B   |
+| Q21～30 | D   | A   | C   | B   | D   | A   | C   | B   | D   | A   |
+| Q31～40 | C   | B   | D   | A   | C   | B   | D   | A   | C   | D   |
+| Q41～50 | B   | A   | C   | B   | D   | C   | A   | D   | B   | C   |
+
+</details>
 
 ---
 
@@ -104,25 +1132,25 @@
 
 先完成 [Vue 課前試煉](https://github.com/kentlee406/2026vue3-preview?tab=readme-ov-file) 的產品清單（基礎題），再用同一組 API 把它擴充成有購物車與結帳流程的電子商務網站（進階題）。
 
-| 參考資料 | 連結 |
-| --- | --- |
+| 參考資料                             | 連結                                                                          |
+| ------------------------------------ | ----------------------------------------------------------------------------- |
 | 題目與答案 Repo（每一題各有 commit） | [kentlee406/2026vue3-preview](https://github.com/kentlee406/2026vue3-preview) |
-| 基礎題完成畫面 | [GitHub Pages](https://kentlee406.github.io/2026vue3-preview/) |
-| API 文件 | [Swagger](https://hexschool.github.io/hexschoolliveswagger/) |
+| 基礎題完成畫面                       | [GitHub Pages](https://kentlee406.github.io/2026vue3-preview/)                |
+| API 文件                             | [Swagger](https://hexschool.github.io/hexschoolliveswagger/)                  |
 
 ### 會用到的 API
 
 網址前綴：`https://livejs-api.hexschool.io/api/livejs/v1/customer/{api_path}`
 
-| 功能 | 方法與路徑 | Request body | 用在 |
-| --- | --- | --- | --- |
-| 產品列表 | `GET /products` | 無 | 基礎題 |
-| 取得購物車 | `GET /carts` | 無 | 進階題 |
-| 加入購物車 | `POST /carts` | `{ data: { productId, quantity } }` | 進階題 |
-| 修改數量 | `PATCH /carts` | `{ data: { id, quantity } }` | 進階題 |
-| 刪除單一品項 | `DELETE /carts/{id}` | 無 | 進階題 |
-| 清空購物車 | `DELETE /carts` | 無 | 進階題 |
-| 送出訂單 | `POST /orders` | `{ data: { user: { name, tel, email, address, payment } } }` | 進階題 |
+| 功能         | 方法與路徑           | Request body                                                 | 用在   |
+| ------------ | -------------------- | ------------------------------------------------------------ | ------ |
+| 產品列表     | `GET /products`      | 無                                                           | 基礎題 |
+| 取得購物車   | `GET /carts`         | 無                                                           | 進階題 |
+| 加入購物車   | `POST /carts`        | `{ data: { productId, quantity } }`                          | 進階題 |
+| 修改數量     | `PATCH /carts`       | `{ data: { id, quantity } }`                                 | 進階題 |
+| 刪除單一品項 | `DELETE /carts/{id}` | 無                                                           | 進階題 |
+| 清空購物車   | `DELETE /carts`      | 無                                                           | 進階題 |
+| 送出訂單     | `POST /orders`       | `{ data: { user: { name, tel, email, address, payment } } }` | 進階題 |
 
 - 產品欄位：`id`、`title`、`category`、`description`、`images`、`origin_price`、`price`。
 - 購物車回應：`carts`（每筆為 `{ id, quantity, product }`）、`total`、`finalTotal`。
@@ -133,13 +1161,13 @@
 
 ### 基礎題（對應 README 第一～五題）
 
-| 題號 | 題目 | 主要單元 |
-| --- | --- | --- |
-| 一 | 建立 Vite 專案（Vue 3 + JavaScript），專案名稱 `2026vue3-preview`，並清空範本內容 | 08 |
-| 二 | 建立串接 API 的環境變數；在 `src/api/axios.js` 集中建立 axios 實例與 API 函式，串接「客戶購物 - 產品」API | 02、05、08 |
-| 三 | 在 `App.vue` 以 `li` 印出每個產品，折扣率 = 特價 ÷ 原價 × 100%（取小數點一位） | 03、04 |
-| 四 | 新增下拉選單：全部、床架、收納、窗簾，預設全部，選擇後篩選該類別 | 04、07 |
-| 五 | 部署至 GitHub Pages | 05 |
+| 題號 | 題目                                                                                                      | 主要單元   |
+| ---- | --------------------------------------------------------------------------------------------------------- | ---------- |
+| 一   | 建立 Vite 專案（Vue 3 + JavaScript），專案名稱 `2026vue3-preview`，並清空範本內容                         | 08         |
+| 二   | 建立串接 API 的環境變數；在 `src/api/axios.js` 集中建立 axios 實例與 API 函式，串接「客戶購物 - 產品」API | 02、05、08 |
+| 三   | 在 `App.vue` 以 `li` 印出每個產品，折扣率 = 特價 ÷ 原價 × 100%（取小數點一位）                            | 03、04     |
+| 四   | 新增下拉選單：全部、床架、收納、窗簾，預設全部，選擇後篩選該類別                                          | 04、07     |
+| 五   | 部署至 GitHub Pages                                                                                       | 05         |
 
 第三題的輸出格式：
 
@@ -194,25 +1222,25 @@
 
 ### 重點檢核表
 
-| 單元 | 重點 | 解答中的位置 |
-| --- | --- | --- |
-| 01 | 參考與複製、`structuredClone` | `CartView.vue` |
-| 01 | 關注點分離 | `api/`（請求）、`stores/`（資料）、`views/`（畫面與事件） |
-| 02 | 自訂 Promise、`.then/.catch/.finally` | `utils/format.js`、`CartView.vue` |
-| 02 | `async/await`、`try...catch` | `stores/` |
-| 02 | 具名 / 預設 / 命名空間匯入 | `ShopView.vue`、`CartView.vue` |
-| 03、06 | `ref`、`reactive`、一般變數、`toRefs` | `App.vue`、`CartView.vue` |
-| 04 | `{{ }}`、`v-html`、`v-bind`、`:class`、`:style` | `ShopView.vue`、`CartView.vue` |
-| 04 | `v-for`（陣列、物件、數字）、`v-if`、`v-show` | `ShopView.vue` |
-| 04 | `v-model` 表單與修飾符 | `CartView.vue` |
-| 04 | 事件、鍵盤、滑鼠修飾符 | `ShopView.vue`、`CartView.vue`、`PromoBanner.vue` |
-| 05、08 | 環境變數、Axios 實例 | `.env*`、`api/axios.js` |
-| 05 | `npm run lint`、GitHub Pages 部署 | `eslint.config.js`、`package.json` |
-| 07 | `computed`（含 getter / setter） | `ShopView.vue`、`CartView.vue` |
-| 07 | `watch`（多來源、`immediate`、`deep`、停止、`onCleanup`） | `ShopView.vue`、`CartView.vue` |
-| 07 | `watchEffect`、`flush: "post"` | `App.vue`、`ShopView.vue` |
-| 07 | 生命週期、`<KeepAlive>` | `PromoBanner.vue`、`App.vue`、`ShopView.vue` |
-| 08 | `vite.config.js`、SCSS | `vite.config.js`、`assets/scss/` |
+| 單元   | 重點                                                      | 解答中的位置                                              |
+| ------ | --------------------------------------------------------- | --------------------------------------------------------- |
+| 01     | 參考與複製、`structuredClone`                             | `CartView.vue`                                            |
+| 01     | 關注點分離                                                | `api/`（請求）、`stores/`（資料）、`views/`（畫面與事件） |
+| 02     | 自訂 Promise、`.then/.catch/.finally`                     | `utils/format.js`、`CartView.vue`                         |
+| 02     | `async/await`、`try...catch`                              | `stores/`                                                 |
+| 02     | 具名 / 預設 / 命名空間匯入                                | `ShopView.vue`、`CartView.vue`                            |
+| 03、06 | `ref`、`reactive`、一般變數、`toRefs`                     | `App.vue`、`CartView.vue`                                 |
+| 04     | `{{ }}`、`v-html`、`v-bind`、`:class`、`:style`           | `ShopView.vue`、`CartView.vue`                            |
+| 04     | `v-for`（陣列、物件、數字）、`v-if`、`v-show`             | `ShopView.vue`                                            |
+| 04     | `v-model` 表單與修飾符                                    | `CartView.vue`                                            |
+| 04     | 事件、鍵盤、滑鼠修飾符                                    | `ShopView.vue`、`CartView.vue`、`PromoBanner.vue`         |
+| 05、08 | 環境變數、Axios 實例                                      | `.env*`、`api/axios.js`                                   |
+| 05     | `npm run lint`、GitHub Pages 部署                         | `eslint.config.js`、`package.json`                        |
+| 07     | `computed`（含 getter / setter）                          | `ShopView.vue`、`CartView.vue`                            |
+| 07     | `watch`（多來源、`immediate`、`deep`、停止、`onCleanup`） | `ShopView.vue`、`CartView.vue`                            |
+| 07     | `watchEffect`、`flush: "post"`                            | `App.vue`、`ShopView.vue`                                 |
+| 07     | 生命週期、`<KeepAlive>`                                   | `PromoBanner.vue`、`App.vue`、`ShopView.vue`              |
+| 08     | `vite.config.js`、SCSS                                    | `vite.config.js`、`assets/scss/`                          |
 
 ### 思考題
 
@@ -877,9 +1905,7 @@ const clickCount = ref(0);
 const scrolled = ref(false);
 const selected = ref(null); // 彈窗中的商品
 const quantity = ref(1);
-const favorites = ref(
-  JSON.parse(localStorage.getItem(FAVORITE_KEY) ?? "[]"),
-);
+const favorites = ref(JSON.parse(localStorage.getItem(FAVORITE_KEY) ?? "[]"));
 const searchInput = ref(null);
 const listRef = ref(null);
 const renderedCount = ref(0);
@@ -905,10 +1931,7 @@ const priceTable = computed(() =>
     ? {
         原價: formatPrice(selected.value.origin_price),
         特價: formatPrice(selected.value.price),
-        折扣率: discountRate(
-          selected.value.price,
-          selected.value.origin_price,
-        ),
+        折扣率: discountRate(selected.value.price, selected.value.origin_price),
       }
     : {},
 );
@@ -1281,9 +2304,7 @@ const send = () => {
     <template v-else>
       <ul>
         <li v-for="item in cart.items" :key="item.id">
-          {{ item.product.title }}／{{
-            format.formatPrice(item.product.price)
-          }}
+          {{ item.product.title }}／{{ format.formatPrice(item.product.price) }}
           ×
           <input
             v-model.number="item.quantity"
@@ -1331,12 +2352,16 @@ const send = () => {
         <input v-model.trim="form.street" placeholder="地址（必填）" />
       </p>
       <p>
-        <label><input v-model="form.payment" type="radio" value="ATM" />ATM</label>
+        <label
+          ><input v-model="form.payment" type="radio" value="ATM" />ATM</label
+        >
         <label>
           <input v-model="form.payment" type="radio" value="信用卡" />信用卡
         </label>
       </p>
-      <label><input v-model="form.agree" type="checkbox" />我同意購物條款</label>
+      <label
+        ><input v-model="form.agree" type="checkbox" />我同意購物條款</label
+      >
       <button type="submit" v-bind="submitAttrs">送出訂單</button>
     </form>
 
@@ -1427,21 +2452,21 @@ npm run deploy   # lint 沒通過就中止，不會部署
 
 ### 驗收方式
 
-| 操作 | 預期結果 |
-| --- | --- |
-| 開啟首頁 | 顯示 8 筆商品，Antony 床邊桌折扣率為 `59.1%`（以 API 目前資料為準） |
-| 類別選「床架」 | 剩 5 筆 |
-| 同一商品加入兩次 | 購物車該品項數量為 2 |
-| 重新整理 | 購物車與收藏仍在 |
-| 搜尋後切到購物車再切回 | 搜尋條件仍在，游標在搜尋框 |
-| 必填欄位未填完 | 送出鈕停用 |
-| 正常送出訂單 | 顯示訂單編號，購物車清空 |
-| 關閉活動橫幅 | Console 出現 `onBeforeUnmount`、`onUnmounted` |
-| 聚焦商品後按 `↓`、`空白鍵` | 焦點移到下一筆並開啟彈窗 |
-| 聚焦商品後按 `→` | 類別切到下一個，焦點在第一筆 |
-| 搜尋框按 `Shift + Esc` | 全部篩選條件重設 |
-| 改變篩選條件 | 「實際渲染」數字與筆數一致 |
-| 執行 `npm run lint` | 沒有任何錯誤 |
+| 操作                       | 預期結果                                                            |
+| -------------------------- | ------------------------------------------------------------------- |
+| 開啟首頁                   | 顯示 8 筆商品，Antony 床邊桌折扣率為 `59.1%`（以 API 目前資料為準） |
+| 類別選「床架」             | 剩 5 筆                                                             |
+| 同一商品加入兩次           | 購物車該品項數量為 2                                                |
+| 重新整理                   | 購物車與收藏仍在                                                    |
+| 搜尋後切到購物車再切回     | 搜尋條件仍在，游標在搜尋框                                          |
+| 必填欄位未填完             | 送出鈕停用                                                          |
+| 正常送出訂單               | 顯示訂單編號，購物車清空                                            |
+| 關閉活動橫幅               | Console 出現 `onBeforeUnmount`、`onUnmounted`                       |
+| 聚焦商品後按 `↓`、`空白鍵` | 焦點移到下一筆並開啟彈窗                                            |
+| 聚焦商品後按 `→`           | 類別切到下一個，焦點在第一筆                                        |
+| 搜尋框按 `Shift + Esc`     | 全部篩選條件重設                                                    |
+| 改變篩選條件               | 「實際渲染」數字與筆數一致                                          |
+| 執行 `npm run lint`        | 沒有任何錯誤                                                        |
 
 ---
 
