@@ -208,10 +208,10 @@ return { dessert };
       v-model
 ```
 
-| 方向          | 說明                                 | 範例                           |
-| ------------- | ------------------------------------ | ------------------------------ |
-| 資料 → 畫面   | 資料有初始值，輸入框一開始就顯示它   | 輸入框一開始顯示「草莓蛋糕」   |
-| 畫面 → 資料   | 使用者輸入文字，資料立刻跟著更新     | 改輸入「提拉米蘇」，資料也更新 |
+| 方向        | 說明                               | 範例                           |
+| ----------- | ---------------------------------- | ------------------------------ |
+| 資料 → 畫面 | 資料有初始值，輸入框一開始就顯示它 | 輸入框一開始顯示「草莓蛋糕」   |
+| 畫面 → 資料 | 使用者輸入文字，資料立刻跟著更新   | 改輸入「提拉米蘇」，資料也更新 |
 
 ```html
 <input type="text" v-model="dessert" />
@@ -265,11 +265,11 @@ return { dessert };
 
 現實中的資料常常不只一筆，也不只一個欄位，依形狀選擇建立方式：
 
-| 資料形狀             | 範例                                     | 建議做法    | 在 `<script>` 中讀寫  |
-| -------------------- | ---------------------------------------- | ----------- | --------------------- |
-| 單一值               | `"草莓蛋糕"`                             | `ref()`     | `dessert.value`       |
-| 一筆資料、多個欄位   | `{ name: "草莓蛋糕", price: 120 }`       | `reactive()`| `form.name`           |
-| 多筆資料（陣列）     | `[{...}, {...}, {...}]`                  | `ref([])`   | `desserts.value.push` |
+| 資料形狀           | 範例                               | 建議做法     | 在 `<script>` 中讀寫  |
+| ------------------ | ---------------------------------- | ------------ | --------------------- |
+| 單一值             | `"草莓蛋糕"`                       | `ref()`      | `dessert.value`       |
+| 一筆資料、多個欄位 | `{ name: "草莓蛋糕", price: 120 }` | `reactive()` | `form.name`           |
+| 多筆資料（陣列）   | `[{...}, {...}, {...}]`            | `ref([])`    | `desserts.value.push` |
 
 ```js
 // 多筆資料：陣列裡每一筆是一個物件
@@ -286,7 +286,9 @@ const form = reactive({ name: "", price: null });
 呈現多筆資料時，用 `v-for` 逐筆產生畫面（第 4 章會詳細說明）：
 
 ```html
-<li v-for="item in desserts" :key="item.id">{{ item.name }} - NT$ {{ item.price }}</li>
+<li v-for="item in desserts" :key="item.id">
+  {{ item.name }} - NT$ {{ item.price }}
+</li>
 ```
 
 - `item`：目前這一筆資料，用 `item.name` 取得欄位。
@@ -317,7 +319,9 @@ const form = reactive({ name: "", price: null });
 
   <h2>甜點清單（共 {{ desserts.length }} 筆）</h2>
   <ul>
-    <li v-for="item in desserts" :key="item.id">{{ item.name }} - NT$ {{ item.price }}</li>
+    <li v-for="item in desserts" :key="item.id">
+      {{ item.name }} - NT$ {{ item.price }}
+    </li>
   </ul>
 </div>
 
@@ -337,7 +341,11 @@ const form = reactive({ name: "", price: null });
 
       const addDessert = () => {
         if (!form.name || form.price === null) return;
-        desserts.value.push({ id: Date.now(), name: form.name, price: form.price });
+        desserts.value.push({
+          id: Date.now(),
+          name: form.name,
+          price: form.price,
+        });
         form.name = "";
         form.price = null;
       };
@@ -359,24 +367,24 @@ const form = reactive({ name: "", price: null });
 
 ### 6. `ref` 與 `reactive` 比較
 
-| 項目             | `ref()`                              | `reactive()`                        |
-| ---------------- | ------------------------------------ | ----------------------------------- |
-| 適用資料         | 任何型別（單一值、物件、陣列皆可）   | 只能用在物件（含陣列）              |
-| `<script>` 中存取 | 要加 `.value`                        | 直接用屬性，不需要 `.value`         |
-| 模板中存取       | 不需要 `.value`                      | 不需要 `.value`                     |
-| 整個替換         | 可以：`list.value = []`              | 不可以直接替換整個變數（會失去響應）|
+| 項目              | `ref()`                            | `reactive()`                         |
+| ----------------- | ---------------------------------- | ------------------------------------ |
+| 適用資料          | 任何型別（單一值、物件、陣列皆可） | 只能用在物件（含陣列）               |
+| `<script>` 中存取 | 要加 `.value`                      | 直接用屬性，不需要 `.value`          |
+| 模板中存取        | 不需要 `.value`                    | 不需要 `.value`                      |
+| 整個替換          | 可以：`list.value = []`            | 不可以直接替換整個變數（會失去響應） |
 
 > 💡 初學建議：**一律先用 `ref()`**，不容易出錯；表單欄位多的物件再考慮 `reactive()`。
 
 ### 7. 常見錯誤
 
-| 錯誤                                   | 原因                                             | 解法                                           |
-| -------------------------------------- | ------------------------------------------------ | ---------------------------------------------- |
-| 輸入框打字，畫面文字不會變             | 用 `:value="dessert"`（單向）而不是 `v-model`    | 改用 `v-model="dessert"`                       |
-| 在 `<script>` 裡 `dessert = "布丁"` 沒反應 | `ref` 忘了 `.value`                          | 改成 `dessert.value = "布丁"`                  |
-| `desserts.push(...)` 報錯              | 陣列包在 `ref` 內，忘了 `.value`                 | 改成 `desserts.value.push(...)`                |
-| 價格 `100 + 50` 變成 `10050`           | `type="number"` 的 `v-model` 預設仍是字串        | 使用 `v-model.number`                          |
-| `v-for` 出現 key 警告                  | 沒加 `:key`，或 key 重複                         | 加上唯一的 `:key="item.id"`                    |
+| 錯誤                                       | 原因                                          | 解法                            |
+| ------------------------------------------ | --------------------------------------------- | ------------------------------- |
+| 輸入框打字，畫面文字不會變                 | 用 `:value="dessert"`（單向）而不是 `v-model` | 改用 `v-model="dessert"`        |
+| 在 `<script>` 裡 `dessert = "布丁"` 沒反應 | `ref` 忘了 `.value`                           | 改成 `dessert.value = "布丁"`   |
+| `desserts.push(...)` 報錯                  | 陣列包在 `ref` 內，忘了 `.value`              | 改成 `desserts.value.push(...)` |
+| 價格 `100 + 50` 變成 `10050`               | `type="number"` 的 `v-model` 預設仍是字串     | 使用 `v-model.number`           |
+| `v-for` 出現 key 警告                      | 沒加 `:key`，或 key 重複                      | 加上唯一的 `:key="item.id"`     |
 
 ---
 
@@ -505,7 +513,7 @@ Model 是資料、View 是畫面，**ViewModel** 位於兩者之間，負責雙�
 
 #### 實作 1：留言預覽（單筆資料、v-model、生命週期）
 
-請使用 CDN 的 Vue 3，完成下列需求：
+請使用Vue 3 (Composition API+SFC)完成下列需求：
 
 1. 畫面有一個輸入框，使用 `v-model` 綁定 `message`，初始值為「你好，Vue！」。
 2. 輸入框下方用 `{{ }}` 即時顯示「預覽：xxx」。
@@ -514,54 +522,27 @@ Model 是資料、View 是畫面，**ViewModel** 位於兩者之間，負責雙�
 5. 使用 `onMounted()`，在元件顯示後於 Console 印出「元件已顯示」。
 
 <details>
-<summary>答案與詳解</summary>
+<summary>答案</summary>
 
-```html
-<!doctype html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="UTF-8" />
-    <title>留言預覽</title>
-  </head>
-  <body>
-    <div id="app">
-      <h1>留言預覽</h1>
-      <input type="text" v-model="message" />
-      <p>預覽：{{ message }}</p>
-      <p>字數：{{ message.length }}</p>
-      <button type="button" @click="clear">清空</button>
-    </div>
-
-    <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
-    <script>
-      const { createApp, ref, onMounted } = Vue;
-
-      createApp({
-        setup() {
-          const message = ref("你好，Vue！");
-
-          const clear = () => {
-            message.value = "";
-          };
-
-          onMounted(() => {
-            console.log("元件已顯示");
-          });
-
-          return { message, clear };
-        },
-      }).mount("#app");
-    </script>
-  </body>
-</html>
 ```
 
-**詳解：**
+<script setup>
+import { ref, onMounted } from "vue";
+const message = ref("你好，Vue！");
+onMounted(() => {
+  console.log("元件已顯示");
+});
+</script>
 
-- `v-model="message"` 同時完成雙向綁定，輸入時預覽與字數都會即時更新。
-- `{{ message.length }}`：`{{ }}` 內可以放表達式，直接取字串長度即可。
-- 在 `<script>` 中清空要寫 `message.value = ""`；按下按鈕後輸入框也會被清空（資料 → 畫面）。
-- `onMounted` 需要先從 `Vue` 解構取出，並在 `setup()` 內呼叫。
+<template>
+  <input v-model="message" />
+  <p>預覽：{{ message }}</p>
+  <p>字數：{{ message.length }}</p>
+  <input type="button" value="清空" @click="message = ''" />
+</template>
+```
+
+注意template底下的message不用加value
 
 </details>
 
@@ -577,70 +558,43 @@ Model 是資料、View 是畫面，**ViewModel** 位於兩者之間，負責雙�
 6. 清單下方顯示「總金額：NT$ X」，X 為所有甜點價格總和（提示：使用 `reduce`）。
 
 <details>
-<summary>答案與詳解</summary>
+<summary>答案</summary>
 
 ```html
-<!doctype html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="UTF-8" />
-    <title>甜點清單</title>
-  </head>
-  <body>
-    <div id="app">
-      <h1>甜點清單（共 {{ desserts.length }} 筆）</h1>
+<script setup>
+  import { ref, reactive } from "vue";
+  const desserts = ref([
+    { id: 1, name: "蛋糕", price: 100 },
+    { id: 2, name: "冰淇淋", price: 70 },
+    { id: 3, name: "布丁", price: 50 },
+  ]);
+  const form = reactive({ name: "", price: 0 });
+  const total = () =>
+    desserts.value.reduce((sum, dessert) => sum + dessert.price, 0);
+</script>
 
-      <form @submit.prevent="addDessert">
-        <input type="text" v-model.trim="form.name" placeholder="名稱" />
-        <input type="number" v-model.number="form.price" placeholder="價格" />
-        <button type="submit">新增</button>
-      </form>
-
-      <ul>
-        <li v-for="item in desserts" :key="item.id">{{ item.name }} - NT$ {{ item.price }}</li>
-      </ul>
-
-      <p>總金額：NT$ {{ total() }}</p>
-    </div>
-
-    <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
-    <script>
-      const { createApp, ref, reactive } = Vue;
-
-      createApp({
-        setup() {
-          const desserts = ref([
-            { id: 1, name: "草莓蛋糕", price: 120 },
-            { id: 2, name: "提拉米蘇", price: 150 },
-            { id: 3, name: "布丁", price: 60 },
-          ]);
-
-          const form = reactive({ name: "", price: null });
-
-          const addDessert = () => {
-            if (!form.name || form.price === null) return;
-            desserts.value.push({ id: Date.now(), name: form.name, price: form.price });
-            form.name = "";
-            form.price = null;
-          };
-
-          // 總金額：每次畫面更新時重新計算（第 4 章之後可改用 computed）
-          const total = () => desserts.value.reduce((sum, item) => sum + item.price, 0);
-
-          return { desserts, form, addDessert, total };
-        },
-      }).mount("#app");
-    </script>
-  </body>
-</html>
+<template>
+  <p>共 {{ desserts.length }} 筆</p>
+  <ul>
+    <li v-for="dessert in desserts" :key="dessert.id">
+      {{ dessert.name }} - {{ dessert.price }}
+    </li>
+  </ul>
+  <form
+    @submit.prevent="
+      desserts.push({
+        id: desserts.length + 1,
+        name: form.name,
+        price: form.price,
+      })
+    "
+  >
+    <input v-model.trim="form.name" placeholder="名稱" />
+    <input v-model.number="form.price" placeholder="價格" />
+    <button type="submit">新增</button>
+  </form>
+  <p>總價：{{ total() }}</p>
+</template>
 ```
-
-**詳解：**
-
-- 多筆資料用 `ref([...])`，在 `<script>` 中操作要寫 `desserts.value.push(...)`；在模板中直接寫 `desserts.length`。
-- `form` 是一筆資料、多個欄位，用 `reactive` 最直覺，直接寫 `form.name`，不需要 `.value`。
-- `v-model.number` 讓價格是數字，否則 `reduce` 相加時會變成字串串接（如 `"120" + "150"`）。
-- `:key` 使用唯一的 `id`；新增時用 `Date.now()` 產生不重複的 id。
-- 模板中呼叫函式需要加括號，所以總金額要寫成 `{{ total() }}`。
 
 </details>

@@ -28,8 +28,6 @@
 [06-Composition API 基礎](<課程影音/06-Composition API 基礎/06-Composition API 基礎.md>)  
 [07-Composition API 進階](<課程影音/07-Composition API 進階/07-Composition API 進階.md>)  
 [08-Vite 開發環境與套件整合](<課程影音/08-Vite 開發環境與套件整合/08-Vite 開發環境與套件整合.md>)  
-[A-期中試煉](課程影音/A-期中試煉.md)：針對上述預習影音單元重點整理與電子商務網站實作
-
 [09-Vue Router](<課程影音/09-Vue Router/09-Vue Router.md>)  
 [10-元件核心](課程影音/10-元件核心/10-元件核心.md)  
 [11-Vue 進階功能](<課程影音/11-Vue 進階功能/11-Vue 進階功能.md>)  
