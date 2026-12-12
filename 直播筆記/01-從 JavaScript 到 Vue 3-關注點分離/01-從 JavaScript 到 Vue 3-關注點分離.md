@@ -330,15 +330,42 @@ Vue 提供**宣告式渲染（Declarative Rendering）**：我們只描述「畫
 
 ### 3. 關注點分離（Separation of Concerns）
 
-Vue 範例把 JavaScript 的資料與邏輯放在 `<script setup>`，畫面的 HTML 結構放在 `<template>`。這種**將不同職責區分開來**的方式，就是關注點分離。
+Vue 範例（CDN 寫法）把 JavaScript 的資料與邏輯放在 `setup()`，畫面的 HTML 結構放在掛載目標 `<div id="app">` 裡。這種**將不同職責區分開來**的方式，就是關注點分離。
 
-| 部分       | 負責什麼                 | 計數器範例                   |
-| ---------- | ------------------------ | ---------------------------- |
-| 資料 Data  | 保存目前的狀態           | `count`                      |
-| 邏輯 Logic | 定義資料如何改變         | 每秒讓 `count` 加一          |
-| 畫面 View  | 描述資料如何呈現         | `{{ count }}` 顯示目前的數字 |
+```html
+<!-- 畫面 View -->
+<div id="app">
+  <p>Count 當前值：<span>{{ count }}</span></p>
+</div>
 
-- 資料與邏輯寫在 `<script setup>`，畫面寫在 `<template>`。
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<script>
+  const { createApp, ref } = Vue;
+
+  createApp({
+    setup() {
+      // 資料 Data
+      const count = ref(0);
+
+      // 邏輯 Logic
+      setInterval(() => {
+        count.value++;
+      }, 1000);
+
+      return { count };
+    },
+  }).mount('#app');
+</script>
+```
+
+| 部分       | 負責什麼                 | 寫在哪裡        | 計數器範例                   |
+| ---------- | ------------------------ | --------------- | ---------------------------- |
+| 資料 Data  | 保存目前的狀態           | `setup()`       | `count`                      |
+| 邏輯 Logic | 定義資料如何改變         | `setup()`       | 每秒讓 `count` 加一          |
+| 畫面 View  | 描述資料如何呈現         | `<div id="app">` | `{{ count }}` 顯示目前的數字 |
+
+- 資料與邏輯寫在 `setup()`，畫面寫在 `<div id="app">`；`setup()` 要 `return` 模板會用到的資料。
 - 修改 `count.value`，Vue 負責更新畫面，**不需要手動操作 DOM**。
 
 > 💡 關注點分離看的是**職責**，不只是拆成不同檔案。
@@ -779,8 +806,478 @@ for (const number of numbers) {
 
 1. **ESModule** 用 `export` / `import` 拆分程式碼；HTML 要加 `type="module"`；**具名匯出用 `{ }`、可多個**，**預設匯出不用 `{ }`、每檔只能一個**。
 2. **宣告式渲染**：只描述「畫面要顯示什麼資料」，渲染交給 Vue，不再手動 `querySelector` 改 DOM。
-3. **關注點分離**看的是職責：資料與邏輯在 `<script setup>`，畫面在 `<template>`；改資料，Vue 負責更新畫面（**資料驅動畫面**）。
+3. **關注點分離**看的是職責：資料與邏輯在 `setup()`，畫面在 `<div id="app">`；改資料，Vue 負責更新畫面（**資料驅動畫面**）。
 4. Vue 基本流程：引入 Vue → `createApp()` → `setup()` 用 `ref()` 宣告資料並 `return` → `mount('#app')` → 模板用 `{{ }}` 顯示。
 5. 初步認識指令：`v-for`、`v-bind`（`:`）、`v-on`（`@`）、`v-if` / `v-else`。
 6. 必學語法：物件屬性／方法縮寫、運算指定縮寫、展開語法（淺層複製）、解構賦值（預設值只對 `undefined` 生效）、樣板字面值、三元運算子、可選串連 `?.`。
 7. `forEach()` 只用於逐一處理、回傳 `undefined`；物件需先用 `Object.keys/values/entries` 轉陣列；`forEach` **不會等待**非同步操作。
+
+---
+
+## 📝 練習題
+
+> 範圍：1.1 ESModule、1.2 宣告式渲染與關注點分離、1.3 JavaScript 必學語法
+> 建議做法：先自己作答，再展開「答案與詳解」對照。
+
+---
+
+### 一、選擇題（共 15 題）
+
+#### Q1. 關於模組系統的敘述，何者**錯誤**？
+
+- (A) 沒有模組機制時，多個 `<script>` 的全域變數可能互相覆蓋
+- (B) CommonJS 使用 `require` / `module.exports`
+- (C) CommonJS 是 ECMAScript 規格最早納入的官方模組標準
+- (D) ES Module 使用 `import` / `export`，每個模組有自己的作用域
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+CommonJS 是社群約定（Node.js 採用），不是語言本身的功能。ECMAScript 規格正式納入的模組系統是 2015 年（ES6）的 **ES Module**。
+
+</details>
+
+#### Q2. `main.js` 第一行是 `import { add } from './math.js';`，在 HTML 中應如何載入？
+
+- (A) `<script src="./main.js"></script>`
+- (B) `<script type="module" src="./main.js"></script>`
+- (C) `<script type="esm" src="./main.js"></script>`
+- (D) `<script import src="./main.js"></script>`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+使用 `import` / `export` 必須加上 `type="module"`。(A) 是一般腳本，瀏覽器會在 `import` 那一行報錯。另外模組要透過 Live Server 等本機伺服器開啟，直接用 `file://` 可能因跨來源限制而失敗。
+
+</details>
+
+#### Q3. `math.js` 內容如下，哪一種匯入寫法正確？
+
+```js
+export function add(a, b) {
+  return a + b;
+}
+
+export default function multiply(a, b) {
+  return a * b;
+}
+```
+
+- (A) `import multiply, { add } from './math.js';`
+- (B) `import { multiply, add } from './math.js';`
+- (C) `import add, { multiply } from './math.js';`
+- (D) `import multiply, add from './math.js';`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+預設匯出不加 `{}`，具名匯出要加 `{}`。(B)(C) 把預設匯出與具名匯出放錯位置；(D) 是語法錯誤。
+
+</details>
+
+#### Q4. `math.js` 同 Q3，下列程式輸出為何？
+
+```js
+import * as math from './math.js';
+
+console.log(math.add(3, 4), math.default(3, 4));
+```
+
+- (A) `7 undefined`
+- (B) 報錯：`math.default is not a function`
+- (C) `7 7`
+- (D) `7 12`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+`import * as math` 會把所有匯出收進「模組命名空間物件」：具名匯出用原名稱存取，預設匯出放在 `default` 屬性。所以 `math.add(3, 4)` 是 `7`，`math.default(3, 4)` 是 `12`。
+
+</details>
+
+#### Q5. 關於 ESModule 的特性，何者正確？
+
+- (A) 同一個模組被匯入幾次，就執行幾次
+- (B) 同一個模組無論被匯入幾次，只會執行一次
+- (C) 模組裡宣告的變數會自動掛到 `window` 上
+- (D) 每個檔案可以有多個 `export default`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+模組只執行一次。模組有自己的作用域，變數不會自動掛到 `window`；`export default` 每個檔案只能有一個。
+
+</details>
+
+#### Q6. 哪一項最能描述 Vue 的**宣告式渲染**？
+
+- (A) 每次資料改變後，呼叫 `document.querySelector()` 找到元素再改內容
+- (B) 把 HTML、CSS、JavaScript 全部寫成字串
+- (C) 描述畫面要顯示什麼資料，DOM 更新交給 Vue 處理
+- (D) 每秒自動重新整理整個網頁
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+宣告式是告訴 Vue「**要顯示什麼**」；(A) 是命令式做法，要自己告訴瀏覽器「**怎麼改**畫面」。
+
+</details>
+
+#### Q7. 原生 JavaScript 計數器中，如果把 `setInterval` 裡的 `render()` 刪掉（`init()` 中的 `render()` 保留），會發生什麼事？
+
+- (A) 畫面停在 `0`，但 `count` 持續增加
+- (B) 畫面照常每秒加一
+- (C) `count` 停在 `0`
+- (D) 程式報錯
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+原生寫法中，資料與畫面沒有自動連動。`count++` 只改變數，沒呼叫 `render()` 畫面就不會更新。Vue 的 `ref` 解決的正是這件事。
+
+</details>
+
+#### Q8. 在 `setup()` 中宣告 `const count = ref(0);` 並 `return { count }`，下列何者正確？
+
+- (A) `<script>` 用 `count++`，模板用 `{{ count }}`
+- (B) `<script>` 用 `count.value++`，模板用 `{{ count.value }}`
+- (C) `<script>` 用 `count++`，模板用 `{{ count.value }}`
+- (D) `<script>` 用 `count.value++`，模板用 `{{ count }}`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+在 `<script>` 中讀寫 `ref` 要加 `.value`；模板會自動解開 `return` 出來的頂層 `ref`，直接寫 `count` 即可。另外 `count` 是用 `const` 宣告，寫 `count++` 會拋出 `TypeError`。
+
+</details>
+
+#### Q9. 要做到「`showList` 為 `true` 時顯示清單、點按鈕可切換、圖片網址來自資料」，下列哪一組寫法正確？
+
+- (A) `v-for="showList"`、`@click="showList = true"`、`src="item.image"`
+- (B) `v-if="showList"`、`@click="showList = !showList"`、`:src="item.image"`
+- (C) `v-bind="showList"`、`:click="!showList"`、`@src="item.image"`
+- (D) `v-else="showList"`、`v-on="showList"`、`src="{{ item.image }}"`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+`v-if` 依條件顯示、`@`（`v-on`）監聽事件、`:`（`v-bind`）綁定屬性。`src="item.image"` 沒加 `:` 只會是一般字串；屬性內也不能使用 `{{ }}`。
+
+</details>
+
+#### Q10. 下列程式輸出為何？
+
+```js
+const a = { name: '小明', tags: ['vue'] };
+const b = { ...a, name: '小華' };
+b.tags.push('vite');
+
+console.log(a.name, a.tags.length);
+```
+
+- (A) `小明 1`
+- (B) `小華 2`
+- (C) `小明 2`
+- (D) `小華 1`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+展開語法是**淺層複製**：`name` 各自獨立，所以 `a.name` 仍是 `小明`；`tags` 陣列仍共用同一個參照，`push` 後 `a.tags.length` 變成 `2`。
+
+</details>
+
+#### Q11. 下列程式輸出為何？
+
+```js
+const data = { x: null };
+const { x = 1, y = 2 } = data;
+
+console.log(x, y);
+```
+
+- (A) `null 2`
+- (B) `1 2`
+- (C) `null undefined`
+- (D) `1 undefined`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(A)**
+
+解構的預設值只在取得的值是 `undefined` 時套用。`x` 是 `null`，不套用預設值；`y` 不存在（`undefined`），套用 `2`。
+
+</details>
+
+#### Q12. 下列程式輸出為何？
+
+```js
+const user = { name: '小明' };
+
+console.log(`${user.name}住在${user.address?.city}`);
+```
+
+- (A) `小明住在`
+- (B) 拋出 `TypeError`
+- (C) `${user.name}住在${user.address?.city}`
+- (D) `小明住在undefined`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(D)**
+
+`?.` 讓 `user.address?.city` 回傳 `undefined` 而不報錯，但樣板字面值會把它轉成字串 `"undefined"`。實務上可再搭配預設文字，例如 `user.address?.city ?? '未提供'`（`??` 是補充語法：左邊為 `null` 或 `undefined` 時取右邊的值）。
+
+</details>
+
+#### Q13. 下列程式輸出為何？
+
+```js
+const stock = 0;
+const label = stock ? '有庫存' : '已售完';
+
+console.log(label);
+```
+
+- (A) `有庫存`
+- (B) `已售完`
+- (C) `0`
+- (D) `false`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+`0` 是 Falsy，所以取 `:` 後面的值。常見的 Falsy 值有 `false`、`0`、`''`、`null`、`undefined`、`NaN`。
+
+</details>
+
+#### Q14. 要逐一印出 `const user = { name: '小明', age: 18 }` 的 key 與 value，哪一種寫法正確？
+
+- (A) `user.forEach((key, value) => console.log(key, value));`
+- (B) `Object.keys(user).forEach(([key, value]) => console.log(key, value));`
+- (C) `Object.entries(user).forEach(([key, value]) => console.log(key, value));`
+- (D) `Object.values(user).forEach((key, value) => console.log(key, value));`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(C)**
+
+`Object.entries()` 回傳 `[key, value]` 組成的陣列，搭配陣列解構取值。(A) 物件沒有 `forEach`；(B) 會把屬性名稱字串解構成字元；(D) 拿到的是「值」和「索引」。
+
+</details>
+
+#### Q15. 下列程式的輸出順序為何？
+
+```js
+console.log('開始');
+
+[1, 2].forEach(async (n) => {
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  console.log(n);
+});
+
+console.log('結束');
+```
+
+- (A) `開始` → `1` → `2` → `結束`
+- (B) `開始` → `結束` → `1` → `2`
+- (C) `1` → `2` → `開始` → `結束`
+- (D) `開始` → `1` → `結束` → `2`
+
+<details>
+<summary>答案與詳解</summary>
+
+**答案：(B)**
+
+`forEach` 不會等待 `async` callback，呼叫完就繼續往下執行。若要依序等待，改用 `for...of` 搭配 `await`。
+
+</details>
+
+---
+
+### 二、實作題（共 2 題）
+
+#### 實作 1：用 ESModule 整理購物清單
+
+建立 `products.js` 與 `main.js` 兩個檔案，要求：
+
+1. `products.js`
+   - **具名匯出**陣列 `products`：蘋果（`price: 30`、`stock: 5`）、香蕉（`price: 20`、`stock: 0`）、橘子（`price: 25`，不寫 `stock`）。
+   - **具名匯出**函式 `formatProduct`：用解構取出屬性（`stock` 預設為 `0`），用樣板字面值與三元運算子回傳 `蘋果：30 元（有庫存）` 或 `香蕉：20 元（已售完）`。
+   - **預設匯出**函式 `getTotal`：用 `forEach` 加總所有商品的 `price`。
+2. `main.js`
+   - 匯入上述三者，逐一印出每個商品。
+   - 用展開語法建立 `newProducts`，多加一個葡萄（`price: 60`、`stock: 2`），不可修改原本的 `products`。
+   - 印出新舊兩份清單的總金額。
+
+預期輸出：
+
+```
+蘋果：30 元（有庫存）
+香蕉：20 元（已售完）
+橘子：25 元（已售完）
+原本總金額：75 元
+新的總金額：135 元
+```
+
+<details>
+<summary>答案與詳解</summary>
+
+```js
+// products.js
+export const products = [
+  { id: 1, name: '蘋果', price: 30, stock: 5 },
+  { id: 2, name: '香蕉', price: 20, stock: 0 },
+  { id: 3, name: '橘子', price: 25 },
+];
+
+export function formatProduct({ name, price, stock = 0 }) {
+  return `${name}：${price} 元（${stock > 0 ? '有庫存' : '已售完'}）`;
+}
+
+export default function getTotal(items) {
+  let total = 0;
+
+  items.forEach(({ price }) => {
+    total += price;
+  });
+
+  return total;
+}
+```
+
+```js
+// main.js
+import getTotal, { products, formatProduct } from './products.js';
+
+products.forEach((product) => {
+  console.log(formatProduct(product));
+});
+
+const newProducts = [...products, { id: 4, name: '葡萄', price: 60, stock: 2 }];
+
+console.log(`原本總金額：${getTotal(products)} 元`);
+console.log(`新的總金額：${getTotal(newProducts)} 元`);
+```
+
+```html
+<!-- index.html：用 Live Server 開啟，結果看瀏覽器的 Console -->
+<script type="module" src="./main.js"></script>
+```
+
+**詳解：**
+
+1. `getTotal` 是預設匯出，匯入時不加 `{}`；`products`、`formatProduct` 是具名匯出，要放在 `{}` 裡。
+2. 橘子沒有 `stock`，解構時取得 `undefined`，因此套用預設值 `0`。
+3. `forEach` 回傳 `undefined`，所以要在外面先宣告 `total` 再累加。
+4. `[...products, 新商品]` 產生新陣列，原本的 `products` 仍是 3 筆。
+
+</details>
+
+#### 實作 2：Vue 3 點餐小幫手
+
+用 CDN 版 Vue 3 製作單一 HTML 檔案，要求：
+
+1. 用 `ref()` 建立 `menu`（至少 3 筆餐點，含 `id`、`name`、`price`）、`total`、`count`、`showMenu`。
+2. 用 `v-for` 列出菜單，並用 `:key` 綁定 `id`。
+3. 每個餐點有「加點」按鈕：`count` 加 1、`total` 加上該餐點價格。
+4. 有「切換菜單」按鈕，用 `v-if` / `v-else` 切換菜單與「菜單已收合」。
+5. 有「清除」按鈕，把 `count` 與 `total` 歸零。
+6. 顯示 `已點 X 份，共 Y 元`；`total` 達 200 元顯示「已達外送門檻」，否則顯示「未達外送門檻」（使用三元運算子）。
+
+<details>
+<summary>答案與詳解</summary>
+
+```html
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vue 3 點餐小幫手</title>
+  </head>
+  <body>
+    <div id="app">
+      <button @click="showMenu = !showMenu">切換菜單</button>
+
+      <ul v-if="showMenu">
+        <li v-for="item in menu" :key="item.id">
+          {{ item.name }} - {{ item.price }} 元
+          <button @click="addItem(item)">加點</button>
+        </li>
+      </ul>
+      <p v-else>菜單已收合</p>
+
+      <h3>已點 {{ count }} 份，共 {{ total }} 元</h3>
+      <p>{{ total >= 200 ? '已達外送門檻' : '未達外送門檻' }}</p>
+      <button @click="reset">清除</button>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+      const { createApp, ref } = Vue;
+
+      createApp({
+        setup() {
+          // 資料
+          const menu = ref([
+            { id: 1, name: '滷肉飯', price: 40 },
+            { id: 2, name: '牛肉麵', price: 150 },
+            { id: 3, name: '燙青菜', price: 35 },
+          ]);
+          const total = ref(0);
+          const count = ref(0);
+          const showMenu = ref(true);
+
+          // 邏輯
+          function addItem({ price }) {
+            count.value++;
+            total.value += price;
+          }
+
+          function reset() {
+            count.value = 0;
+            total.value = 0;
+          }
+
+          return { menu, total, count, showMenu, addItem, reset };
+        },
+      }).mount('#app');
+    </script>
+  </body>
+</html>
+```
+
+**詳解：**
+
+1. 資料與邏輯放在 `setup()`，畫面放在 `#app` 裡的模板，這就是關注點分離。
+2. 函式裡讀寫 `ref` 要加 `.value`；模板中的 `showMenu = !showMenu` 不用加。
+3. 整份程式沒有任何 `querySelector` 或 `render()`，資料改變後畫面自動更新。
+4. 模板要用到的函式（`addItem`、`reset`）也必須 `return`。
+
+</details>
