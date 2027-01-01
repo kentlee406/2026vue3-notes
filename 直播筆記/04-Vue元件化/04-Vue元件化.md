@@ -66,6 +66,51 @@ import BaseCard from "./components/BaseCard.vue";
 
 > slot 的用法請見課前影音：[10-元件核心](../../課程影音/10-元件核心/10-元件核心.md)
 
+**呼叫元件的三種寫法**
+
+以 `HelloWorld.vue` 為例，匯入後在模板中有三種寫法，**顯示結果都相同**：
+
+```vue
+<script setup>
+import HelloWorld from "./components/HelloWorld.vue";
+</script>
+
+<template>
+  <!-- (1) 大駝峰 -->
+  <HelloWorld />
+
+  <!-- (2) 串燒 -->
+  <hello-world />
+
+  <!-- (3) 閉合標籤 -->
+  <HelloWorld></HelloWorld>
+</template>
+```
+
+| 寫法                         | 說明                                               | 適合時機                       |
+| ---------------------------- | -------------------------------------------------- | ------------------------------ |
+| (1) 大駝峰（PascalCase）     | 和匯入名稱一致，容易與 HTML 原生標籤區分           | **`.vue` 檔中建議優先使用**    |
+| (2) 串燒（kebab-case）       | Vue 會自動對應到 `HelloWorld`，匯入名稱仍用大駝峰  | 團隊統一採用此風格時           |
+| (3) 閉合標籤（開始＋結束標籤） | 中間可以放入內容                                   | 搭配 **slot** 傳入內容時       |
+
+> 💡 大駝峰／串燒是**命名方式**，自閉合／閉合標籤是**結尾方式**，兩者可以互相搭配，所以 `<hello-world></hello-world>` 也可以。專案內統一用一種風格即可。
+>
+> ⚠️ 若用 CDN 把模板**直接寫在 `.html` 檔**，會先由瀏覽器解析：標籤名稱不分大小寫，也不支援自訂標籤自閉合，所以只能寫 `<hello-world></hello-world>`。
+
+**元件通常使用預設匯入嗎？**
+
+**是，匯入 `.vue` 檔通常使用預設匯入**。一個 `.vue` 檔就是一個元件，編譯後會**自動成為該檔案的預設匯出**，所以使用 `<script setup>` 時不需要（也不能）在裡面寫 `export default`。
+
+```js
+import HelloWorld from "./components/HelloWorld.vue"; // ✅ 預設匯入，不加 {}
+import { HelloWorld } from "./components/HelloWorld.vue"; // ❌ 沒有名為 HelloWorld 的具名匯出
+```
+
+- 預設匯入的名稱可以自己取，但建議**和檔名相同**；模板的標籤要對應**匯入時取的名稱**，而不是檔名。
+- 套件提供的元件則常用**具名匯入**，因為一個套件會匯出多個成員，例如 `import { RouterLink, RouterView } from "vue-router"`。
+
+> 預設匯出與具名匯出的比較，請見第一堂：[01-從 JavaScript 到 Vue 3](<../01-從 JavaScript 到 Vue 3-關注點分離/01-從 JavaScript 到 Vue 3-關注點分離.md>)
+
 ### 4. 元件的兩種註冊方式
 
 **區域註冊**：哪裡要用，就在哪裡 `import`。在 `<script setup>` 匯入後，模板可以直接使用。
@@ -100,6 +145,22 @@ app.mount("#app");
 | 打包     | 沒用到的元件可被移除（Tree Shaking） | 就算沒用到，也可能被打包進去                |
 | 適合     | **大多數情況（建議優先）**           | 到處都會用到的共用元件，如 Toast、Modal     |
 
+**補充：Tree Shaking（搖樹優化）**
+
+執行 `npm run build` 時，Vite 會分析 `import` / `export` 的關係，把**沒有用到的程式碼移除**，不放進打包結果。就像搖一棵樹，讓枯葉掉下來，所以稱為 **Tree Shaking**。
+
+假設 `UnusedBox.vue` 沒有出現在任何模板中：
+
+| 情況                                           | 會被打包嗎？ | 原因                                            |
+| ---------------------------------------------- | ------------ | ----------------------------------------------- |
+| 沒有任何檔案 `import` 它                       | 不會         | Vite 從進入點沿著 `import` 找檔案，找不到它     |
+| 區域註冊：有 `import`，但模板沒使用            | 不會         | 編譯後可以確定沒有用到，所以能移除              |
+| 全域註冊：`app.component("UnusedBox", UnusedBox)` | **會**       | 註冊這行程式**本身就用到了它**，所以不能移除 |
+
+> 💡 全域註冊後，任何元件都可能用名稱找到它，打包工具無法確定它真的沒人用，只好保留。全域元件越多，使用者要下載的檔案就越大，這也是**優先使用區域註冊**的原因之一。
+>
+> ⚠️ Tree Shaking 只在 **build** 時發生，且依賴 ES Module 的 `import` / `export` 語法；`npm run dev` 開發時不會做這項處理。
+
 ### 5. 什麼時候該拆元件？
 
 原則是**先求完成，再求改善**：先把畫面和功能做出來，再回頭觀察哪些地方值得拆。
@@ -111,6 +172,127 @@ app.mount("#app");
 | **其他頁面**也會用到嗎？ | 導覽列、頁尾     | `Header.vue`、`Footer.vue`    |
 
 > ⚠️ **元件不是拆得越細越好**。為拆而拆，會讓簡單的功能散落在多個檔案，反而更難讀。拆完後也要確認原本的功能仍然正常。
+
+**實戰應用：把 `App.vue` 拆成元件**
+
+**拆分前**：頁首、主要內容、頁尾的模板與樣式，全部寫在 `App.vue`。
+
+```vue
+<!-- App.vue -->
+<script setup></script>
+
+<template>
+  <header>頁首</header>
+  <main>
+    <div class="content">主要內容</div>
+  </main>
+  <footer>頁尾</footer>
+</template>
+
+<style scoped>
+/* 加入 scoped 可避免污染其他元件的樣式 */
+header {
+  color: blue;
+}
+main {
+  color: red;
+}
+footer {
+  color: gray;
+}
+</style>
+```
+
+**Step 1. 找出可以拆分的區塊**
+
+畫面有三個職責不同的區塊，各自對應一個元件：
+
+```
+App.vue
+├─ AppHeader.vue（頁首）
+├─ AppMain.vue（主要內容）
+└─ AppFooter.vue（頁尾）
+```
+
+> 💡 這裡取名 `AppHeader` 而不是 `Header`，是為了避免和 HTML 原生的 `<header>` 混淆：`<Header />` 是元件，`<header />` 卻是原生標籤，只差一個大小寫。Vue 官方風格指南也建議元件名稱使用**兩個以上的單字**。
+
+**Step 2. 建立元件，把模板和樣式一起搬過去**
+
+在 `src/components/` 建立三個檔案。這些元件沒有資料與邏輯，可以省略 `<script setup>`。
+
+```vue
+<!-- components/AppHeader.vue -->
+<template>
+  <header>頁首</header>
+</template>
+
+<style scoped>
+header {
+  color: blue;
+}
+</style>
+```
+
+```vue
+<!-- components/AppMain.vue -->
+<template>
+  <main>
+    <div class="content">主要內容</div>
+  </main>
+</template>
+
+<style scoped>
+main {
+  color: red;
+}
+</style>
+```
+
+```vue
+<!-- components/AppFooter.vue -->
+<template>
+  <footer>頁尾</footer>
+</template>
+
+<style scoped>
+footer {
+  color: gray;
+}
+</style>
+```
+
+**Step 3. 在 `App.vue` 匯入並使用元件**
+
+刪除已經搬走的模板與樣式，改成匯入元件：
+
+```vue
+<!-- App.vue -->
+<script setup>
+import AppHeader from "./components/AppHeader.vue";
+import AppMain from "./components/AppMain.vue";
+import AppFooter from "./components/AppFooter.vue";
+</script>
+
+<template>
+  <AppHeader />
+  <AppMain />
+  <AppFooter />
+</template>
+```
+
+**Step 4. 確認結果**
+
+執行 `npm run dev`，畫面應該和拆分前**完全相同**：頁首藍色、主要內容紅色、頁尾灰色。
+
+| 比較         | 拆分前                     | 拆分後                             |
+| ------------ | -------------------------- | ---------------------------------- |
+| `App.vue`    | 包含所有模板與樣式         | 只負責**組合元件**，一眼看出結構   |
+| 修改頁首     | 在整個檔案中尋找相關程式碼 | 直接打開 `AppHeader.vue`           |
+| 其他頁面使用 | 複製貼上                   | `import` 後重複使用                |
+
+> ⚠️ 樣式要**跟著模板一起搬**。父元件的 `scoped` 樣式只會影響子元件的**根元素**，影響不到更內層的元素。例如把 `.content` 的樣式留在 `App.vue`，拆分後就會失效。
+>
+> 💡 這個範例很小，拆分是為了**練習流程**；實務上仍要依照上面的觀察重點判斷是否值得拆。
 
 ### 6. 每個元件都有自己的作用域
 
@@ -159,6 +341,204 @@ const message = ref("我是子元件");
 - 子元件**不應該直接修改** Props。
 
 這樣資料的來源只有一個，出問題時才知道要去哪裡找。
+
+**口訣「前內後外」**
+
+父元件在子元件的標籤上傳資料時，等號的前後分別屬於不同的元件：
+
+```
+<子元件 :內層子元件的名稱="外層父元件的資料" />
+<ChildBox :parent-message="message" />
+```
+
+| 位置         | 屬於誰               | 意義                                     | 範例             |
+| ------------ | -------------------- | ---------------------------------------- | ---------------- |
+| 等號**前面** | **內**層（子元件）   | 子元件用 `defineProps()` 宣告的名稱      | `parent-message` |
+| 等號**後面** | **外**層（父元件）   | 父元件自己的變數或運算式                 | `message`        |
+
+可以讀成：「把**外面**的 `message`，交給**裡面**的 `parentMessage`」。前後名稱可以相同，也可以不同，因為它們本來就在兩個不同的作用域。
+
+**調整範例：讓子元件顯示父元件的 `message`**
+
+4.1 第 6 點的父、子元件各有一個 `message`，彼此讀不到。現在用 Props 把父元件的 `message` 傳給子元件：
+
+**Step 1. 子元件宣告要接收的 Props（決定「前內」的名稱）**
+
+```vue
+<!-- components/ChildBox.vue（子元件） -->
+<script setup>
+import { ref } from "vue";
+
+// 新增：宣告要從父元件接收的資料
+defineProps({
+  parentMessage: String,
+});
+
+const message = ref("我是子元件");
+</script>
+
+<template>
+  <p>父元件傳來的：{{ parentMessage }}</p>
+  <p>子元件自己的：{{ message }}</p>
+  <button type="button" @click="message = '子元件改變了'">修改子元件</button>
+</template>
+```
+
+**Step 2. 父元件傳入資料（填上「後外」的變數）**
+
+```vue
+<!-- App.vue（父元件） -->
+<script setup>
+import { ref } from "vue";
+import ChildBox from "./components/ChildBox.vue";
+
+const message = ref("我是父元件");
+</script>
+
+<template>
+  <h2>{{ message }}</h2>
+  <button type="button" @click="message = '父元件改變了'">修改父元件</button>
+
+  <!-- 前內（子元件的 parentMessage）= 後外（父元件的 message） -->
+  <ChildBox :parent-message="message" />
+</template>
+```
+
+**Step 3. 分別點擊按鈕，觀察結果**
+
+| 操作（各自從初始畫面開始） | 父元件的 `message` | 子元件的 `parentMessage` | 子元件的 `message` |
+| -------------------------- | ------------------ | ------------------------ | ------------------ |
+| 初始畫面                   | 我是父元件         | 我是父元件               | 我是子元件         |
+| 點擊「修改父元件」         | **父元件改變了**   | **父元件改變了**         | 我是子元件         |
+| 點擊「修改子元件」         | 我是父元件         | 我是父元件               | **子元件改變了**   |
+
+- 修改父元件時，`parentMessage` 會**跟著更新**，這就是單向資料流的「父 → 子」。
+- 修改子元件自己的 `message`，不會影響父元件，兩者的作用域仍然獨立。
+
+> 💡 子元件宣告時用小駝峰 `parentMessage`，父元件模板用串燒 `parent-message`，Vue 會自動對應。
+>
+> ⚠️ 記得加 `:`。`:parent-message="message"` 傳的是**變數的值**；少了冒號，子元件只會收到 `"message"` 這串文字。
+>
+> ⚠️ Props 名稱不要和子元件自己的變數相同。如果這裡的 Props 也叫 `message`，模板的 `{{ message }}` 會顯示**子元件自己的變數**，看不到父元件傳來的值，所以才改名為 `parentMessage`。
+
+**單向資料流會怎麼被破壞？**
+
+上面傳的是字串，子元件改不動。但如果傳的是**物件或陣列**，子元件就有辦法直接改到父元件的資料。以下是**錯誤示範**：
+
+```vue
+<!-- App.vue（父元件） -->
+<script setup>
+import { ref } from "vue";
+import UserEditor from "./components/UserEditor.vue";
+import UserCard from "./components/UserCard.vue";
+
+const title = ref("會員資料");
+const user = ref({ name: "小明", tags: ["新會員"] });
+</script>
+
+<template>
+  <h2>{{ title }}：{{ user.name }}</h2>
+  <UserEditor :title="title" :user="user" />
+  <UserCard :user="user" />
+</template>
+```
+
+```vue
+<!-- components/UserCard.vue（只負責顯示） -->
+<script setup>
+defineProps({ user: Object });
+</script>
+
+<template>
+  <p>{{ user.name }}（{{ user.tags.join("、") }}）</p>
+</template>
+```
+
+```vue
+<!-- components/UserEditor.vue（❌ 錯誤示範） -->
+<script setup>
+const props = defineProps({
+  title: String,
+  user: Object,
+});
+
+const replaceTitle = () => {
+  props.title = "新標題"; // 替換 Props 本身
+};
+const changeName = () => {
+  props.user.name = "小華"; // 修改物件的屬性
+};
+const addTag = () => {
+  props.user.tags.push("VIP"); // 修改陣列的內容
+};
+</script>
+
+<template>
+  <button type="button" @click="replaceTitle">替換標題</button>
+  <button type="button" @click="changeName">修改名稱</button>
+  <button type="button" @click="addTag">新增標籤</button>
+
+  <!-- 用 v-model 綁定 Props 的屬性 -->
+  <input v-model="user.name" type="text" />
+</template>
+```
+
+| 子元件的寫法                      | 結果                       | 父元件的資料 | 破壞單向資料流？ |
+| --------------------------------- | -------------------------- | ------------ | ---------------- |
+| `props.title = "新標題"`          | 被擋下，Console 出現警告   | 不變         | 否，Vue 會阻止   |
+| `props.user.name = "小華"`        | 修改成功，**沒有警告**     | **被改掉**   | **是**           |
+| `props.user.tags.push("VIP")`     | 修改成功，**沒有警告**     | **被改掉**   | **是**           |
+| `<input v-model="user.name" />`   | 修改成功，**沒有警告**     | **被改掉**   | **是**，最容易不小心寫出來 |
+
+後三種能成功，是因為父、子元件拿到的是**同一個物件參考**，詳細原因見本節第 4 點。
+
+**為什麼不建議破壞單向資料流？**
+
+| 原因                 | 以上面的範例說明                                                                 |
+| -------------------- | -------------------------------------------------------------------------------- |
+| **難以追查**         | `user.name` 變了，但 `App.vue` 裡找不到任何修改它的程式碼，得逐一檢查每個子元件  |
+| **影響其他元件**     | 在 `UserEditor` 修改，沒有互動的 `UserCard` 也跟著改變                           |
+| **父元件失去控制**   | 資料直接被改掉，父元件沒有機會先驗證、詢問確認或呼叫 API                         |
+| **無法取消**         | 在表單輸入時，原始資料就已經改變，按「取消」也回不去                             |
+| **難以重複使用**     | 子元件會偷偷改動傳入的資料，其他頁面使用時容易產生預期外的結果                   |
+
+**正確做法：子元件發出通知，由父元件修改**
+
+```vue
+<!-- components/UserEditor.vue（✅ 只通知，不修改） -->
+<script setup>
+defineProps({ user: Object });
+
+const emit = defineEmits(["change-name"]);
+</script>
+
+<template>
+  <p>目前名稱：{{ user.name }}</p>
+  <button type="button" @click="emit('change-name', '小華')">修改名稱</button>
+</template>
+```
+
+```vue
+<!-- App.vue（父元件） -->
+<script setup>
+import { ref } from "vue";
+import UserEditor from "./components/UserEditor.vue";
+
+const user = ref({ name: "小明", tags: ["新會員"] });
+
+const changeName = (newName) => {
+  user.value.name = newName; // 由擁有資料的父元件修改
+};
+</script>
+
+<template>
+  <UserEditor :user="user" @change-name="changeName" />
+</template>
+```
+
+這樣 `user` 的修改都集中在 `App.vue`，想加上驗證或呼叫 API，也只要改 `changeName` 一個地方。Emit 的完整用法見 4.3。
+
+> 💡 一句話記住：**資料往下傳（Props），事件往上送（Emit）**。如果是表單編輯，可以先在子元件**複製一份**資料再修改，按下確認後才通知父元件，做法見 4.5 的主線任務。
 
 ### 2. 實戰應用：商品清單
 
@@ -215,7 +595,7 @@ const products = ref([
 </template>
 ```
 
-> 💡 口訣「**前內後外**」：等號**前面**是子**元件內**宣告的 Props 名稱，等號**後面**是**外層**父元件的資料。例如 `:product="item"`，子元件收到的名稱是 `product`。
+> 💡 套用「**前內後外**」：`:product="item"` 是把外層父元件的 `item`，交給子元件內的 `product`，所以子元件收到的名稱是 `product`。
 
 #### Step 3. 子元件接收 Props
 
